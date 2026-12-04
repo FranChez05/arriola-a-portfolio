@@ -5,18 +5,18 @@ const ContactFooter = () => {
   const currentYear = new Date().getFullYear();
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
-  const [isSending, setIsSending] = useState(false);
   const [formError, setFormError] = useState("");
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     const name = formData.name.trim();
     const email = formData.email.trim();
     const message = formData.message.trim();
+    const honeyValue = e.currentTarget.elements.namedItem("botcheck")?.value || "";
 
     if (!name || !email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setFormError("Enter your name, a valid email address, and a message.");
@@ -24,34 +24,62 @@ const ContactFooter = () => {
     }
 
     setFormError("");
-    setIsSending(true);
-    try {
-      const payload = new URLSearchParams({
-        name,
-        email,
-        message,
-        _subject: `Portfolio message from ${name}`,
-        _template: "table",
-        _url: `${window.location.origin}${window.location.pathname}`,
-        _captcha: "false",
-        _honey: e.currentTarget.elements.namedItem("_honey")?.value || ""
-      });
-      const response = await fetch("https://formsubmit.co/ajax/arriolaanafranczesca@gmail.com", {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: payload
-      });
+    const savedData = { name, email, message };
+    setSubmitted(true);
+    setFormData({ name: "", email: "", message: "" });
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    const accessKey = process.env.REACT_APP_WEB3FORMS_ACCESS_KEY;
+    const sendMessage = async () => {
+      let response;
+      if (accessKey) {
+        const payload = new FormData();
+        payload.append("access_key", accessKey);
+        payload.append("name", name);
+        payload.append("email", email);
+        payload.append("message", message);
+        payload.append("subject", `Portfolio message from ${name}`);
+        payload.append("botcheck", honeyValue);
+        response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: payload,
+          signal: controller.signal
+        });
+      } else {
+        // Keep the existing form working until the Web3Forms key is added in Vercel.
+        const payload = new URLSearchParams({
+          name,
+          email,
+          message,
+          _subject: `Portfolio message from ${name}`,
+          _template: "table",
+          _url: `${window.location.origin}${window.location.pathname}`,
+          _captcha: "false",
+          _honey: honeyValue
+        });
+        response = await fetch("https://formsubmit.co/ajax/arriolaanafranczesca@gmail.com", {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: payload,
+          signal: controller.signal
+        });
+      }
+
       const result = await response.json().catch(() => ({}));
       if (!response.ok || (result.success !== true && result.success !== "true")) {
-        throw new Error(result.message || "The message could not be sent. Please try again or email me directly.");
+        throw new Error(result.message || "Send failed.");
       }
-      setSubmitted(true);
-      setFormData({ name: "", email: "", message: "" });
-    } catch (error) {
-      setFormError(`${error.message || "The message could not be sent."} You can also email arriolaanafranczesca@gmail.com directly.`);
-    } finally {
-      setIsSending(false);
-    }
+    };
+
+    sendMessage()
+      .catch(() => {
+        setSubmitted(false);
+        setFormData(savedData);
+        setFormError("The message could not be sent. You can also email arriolaanafranczesca@gmail.com directly.");
+      })
+      .finally(() => clearTimeout(timeout));
   };
 
   return (
@@ -81,7 +109,7 @@ const ContactFooter = () => {
             </div>
           ) : (
             <form className="contact-form" onSubmit={handleSubmit} noValidate>
-              <input className="sr-only" type="text" name="_honey" tabIndex="-1" autoComplete="off" aria-hidden="true" />
+              <input className="sr-only" type="text" name="botcheck" tabIndex="-1" autoComplete="off" aria-hidden="true" />
               <div className="contact-form-row">
                 <div className="contact-form-group">
                   <label htmlFor="cf-name">Name</label>
@@ -121,13 +149,12 @@ const ContactFooter = () => {
                 />
               </div>
               {formError && <p className="contact-form-error" role="alert">{formError}</p>}
-              {isSending && <p className="contact-form-sending" role="status" aria-live="polite">Sending your message… please wait.</p>}
-              <button type="submit" className="contact-form-btn" disabled={isSending}>
+              <button type="submit" className="contact-form-btn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <line x1="22" y1="2" x2="11" y2="13" />
                   <polygon points="22 2 15 22 11 13 2 9 22 2" />
                 </svg>
-                {isSending ? "Sending…" : "Send Message"}
+                Send Message
               </button>
             </form>
           )}
