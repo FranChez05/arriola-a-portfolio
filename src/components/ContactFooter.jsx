@@ -127,8 +127,10 @@ const ContactFooter = () => {
 
         <div className="contact-links">
           <a
-            href="mailto:arriolaanafranczesca@gmail.com"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=arriolaanafranczesca%40gmail.com"
             className="contact-link"
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Email Ana"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

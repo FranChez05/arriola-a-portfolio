@@ -17,7 +17,7 @@ const ABOUT = {
   bio: "Fourth-year BS Information Technology student eager to gain hands-on experience and develop technical skills across different areas of IT. Interested in exploring new technologies and applying academic knowledge to real-world projects while continuously learning and improving.",
   contact: [
     { type: "phone", label: "09927400293", href: "tel:09927400293" },
-    { type: "mail", label: "arriolaanafranczesca@gmail.com", href: "mailto:arriolaanafranczesca@gmail.com" },
+    { type: "mail", label: "arriolaanafranczesca@gmail.com", href: "https://mail.google.com/mail/?view=cm&fs=1&to=arriolaanafranczesca%40gmail.com", external: true },
     { type: "linkedin", label: "LinkedIn Profile", href: "https://www.linkedin.com/in/ana-franczesca-arriola-053733408", external: true }
   ],
   education: {
