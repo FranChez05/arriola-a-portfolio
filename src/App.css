@@ -19677,3 +19677,23 @@ html body #about.about-cv .cv-edu-card .cv-achievements-link.cv-achievements-lin
     will-change: auto !important;
   }
 }
+/* Give the featured painting more room on phones while keeping its width fluid. */
+@media (max-width: 760px) {
+  .gal-stage {
+    --ph: clamp(170px, min(calc(var(--sh) * .73 - var(--hh) - 76px), 70vw), 600px);
+  }
+
+  .gal-slide .gal-img-main {
+    max-width: 90vw;
+  }
+}
+
+@media (max-width: 400px) {
+  .gal-stage {
+    --ph: clamp(160px, min(calc(var(--sh) * .73 - var(--hh) - 76px), 72vw), 600px);
+  }
+
+  .gal-slide .gal-img-main {
+    max-width: 92vw;
+  }
+}
