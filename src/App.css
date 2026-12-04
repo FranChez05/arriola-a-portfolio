@@ -19677,23 +19677,54 @@ html body #about.about-cv .cv-edu-card .cv-achievements-link.cv-achievements-lin
     will-change: auto !important;
   }
 }
-/* Give the featured painting more room on phones while keeping its width fluid. */
+/* Larger featured painting on phones; use the higher-specificity rules here
+   because the gallery has older responsive overrides above. */
 @media (max-width: 760px) {
-  .gal-stage {
-    --ph: clamp(170px, min(calc(var(--sh) * .73 - var(--hh) - 76px), 70vw), 600px);
+  html body #projects .gal-stage {
+    --ph: clamp(170px, min(calc(var(--sh) * .73 - var(--hh) - 76px), 58vw), 600px);
   }
 
-  .gal-slide .gal-img-main {
-    max-width: 90vw;
+  html body #projects .gal-slide .gal-img-main {
+    max-width: 84vw;
   }
 }
 
-@media (max-width: 400px) {
-  .gal-stage {
-    --ph: clamp(160px, min(calc(var(--sh) * .73 - var(--hh) - 76px), 72vw), 600px);
+@media (max-width: 480px) {
+  html body #projects .gal-stage {
+    --ph: clamp(160px, min(calc(var(--sh) * .73 - var(--hh) - 76px), 55vw), 600px);
   }
 
-  .gal-slide .gal-img-main {
-    max-width: 92vw;
+  html body #projects .gal-slide .gal-img-main {
+    max-width: 82vw;
+  }
+}
+
+/* Keep the ID card actions in a clean, equal-size grid on narrow screens. */
+@media (max-width: 600px) {
+  .modal-landscape-container .modal-action-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    width: 100%;
+    gap: .55em;
+  }
+
+  .modal-landscape-container .modal-action-row > :is(.modal-cta-btn, .modal-close-btn) {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 2.8em;
+    margin: 0;
+    padding: .45em .5em;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .modal-landscape-container .modal-action-row > .modal-cta-btn svg {
+    flex: 0 0 1em;
+    width: 1em;
+    height: 1em;
   }
 }
