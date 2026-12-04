@@ -1,7 +1,8 @@
 import React from "react";
-import framedPortrait from "../img/7.png";
-import idImg from "../img/id.jpg";
+import framedPortrait from "../img/7.webp";
+import idImg from "../img/id.webp";
 import FloatingPictures from "./FloatingPictures";
+import { getResponsiveImageProps } from "../imageAssets";
 
 /* SVG Sparkle star used as decorative element */
 const Sparkle = ({ className }) => (
@@ -107,8 +108,12 @@ const Hero = ({ onSelectItem }) => {
               <div className="frame-glow-layer" aria-hidden="true"></div>
               <img
                 src={framedPortrait}
+                {...getResponsiveImageProps(framedPortrait, "(max-width: 600px) 600px, 1100px")}
                 alt="Chesca's Profile"
                 className="framed-portrait-img framed-portrait-full"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
               />
             </div>
 

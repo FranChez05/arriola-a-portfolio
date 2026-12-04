@@ -5,13 +5,14 @@ const ContactFooter = () => {
   const currentYear = new Date().getFullYear();
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
   const [formError, setFormError] = useState("");
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const name = formData.name.trim();
     const email = formData.email.trim();
@@ -21,15 +22,24 @@ const ContactFooter = () => {
       setFormError("Enter your name, a valid email address, and a message.");
       return;
     }
+
     setFormError("");
-
-    const subject = encodeURIComponent(`Portfolio message from ${name}`);
-    const body = encodeURIComponent(`Name: ${name}
-Email: ${email}
-
-${message}`);
-    setSubmitted(true);
-    window.location.href = `mailto:arriolaanafranczesca@gmail.com?subject=${subject}&body=${body}`;
+    setIsSending(true);
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/arriolaanafranczesca@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ name, email, message, _subject: `Portfolio message from ${name}`, _template: "table" })
+      });
+      const result = await response.json();
+      if (!response.ok || result.success === false) throw new Error("Submission failed");
+      setSubmitted(true);
+      setFormData({ name: "", email: "", message: "" });
+    } catch (error) {
+      setFormError("Your message could not be sent right now. Please email arriolaanafranczesca@gmail.com directly.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -49,7 +59,7 @@ ${message}`);
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                 <polyline points="22 4 12 14.01 9 11.01" />
               </svg>
-              <p>Your email app should open with the message ready. Press Send there to deliver it. If it does not open, email arriolaanafranczesca@gmail.com directly.</p>
+              <p>Your message has been sent. I will get back to you soon.</p>
               <button
                 className="contact-form-btn"
                 onClick={() => setSubmitted(false)}
@@ -98,12 +108,12 @@ ${message}`);
                 />
               </div>
               {formError && <p className="contact-form-error" role="alert">{formError}</p>}
-              <button type="submit" className="contact-form-btn">
+              <button type="submit" className="contact-form-btn" disabled={isSending}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <line x1="22" y1="2" x2="11" y2="13" />
                   <polygon points="22 2 15 22 11 13 2 9 22 2" />
                 </svg>
-                Send Message
+                {isSending ? "Sending…" : "Send Message"}
               </button>
             </form>
           )}
@@ -151,7 +161,7 @@ ${message}`);
         </div>
 
         <p className="copyright">
-          © {currentYear} Ana Franczesca. All rights reserved.
+          © {currentYear} Ana Franczesca Arriola. All rights reserved.
         </p>
       </div>
     </footer>
