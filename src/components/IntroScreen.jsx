@@ -6,17 +6,29 @@ const IntroScreen = ({ entered, setEntered }) => {
   const [typedCode, setTypedCode] = useState("");
 
   useEffect(() => {
+    if (entered) return undefined;
     let index = 0;
-    const timer = setInterval(() => {
-      if (index < codeText.length) {
-        setTypedCode((prev) => prev + codeText.charAt(index));
-        index++;
-      } else {
-        clearInterval(timer);
+    const timer = window.setInterval(() => {
+      index = Math.min(codeText.length, index + 2);
+      setTypedCode(codeText.slice(0, index));
+      if (index >= codeText.length) {
+        window.clearInterval(timer);
       }
-    }, 25);
-    return () => clearInterval(timer);
-  }, []);
+    }, 36);
+    return () => window.clearInterval(timer);
+  }, [entered]);
+
+  useEffect(() => {
+    if (entered) return undefined;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+    };
+  }, [entered]);
 
   const handleEnter = () => {
     setEntered(true);
@@ -25,17 +37,9 @@ const IntroScreen = ({ entered, setEntered }) => {
   return (
     <div
       className={`intro-layer ${entered ? "hide" : "show"}`}
-      onClick={handleEnter}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          setEntered(true);
-        }
-      }}
-      role="button"
-      tabIndex={0}
-      aria-label="Enter Chesca's portfolio website"
+      aria-hidden={entered}
     >
-      <div className="intro-container landscape-layout" onClick={(e) => e.stopPropagation()}>
+      <div className="intro-container landscape-layout">
         <div className="intro-text-header">
           <span className="intro-badge">Open for Internship</span>
           <h1 className="intro-main-title">

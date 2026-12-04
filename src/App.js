@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
 import "./App.css";
 
 // Components
@@ -12,15 +12,36 @@ import Projects from "./components/Projects";
 import TechStack from "./components/TechStack";
 import Favorites from "./components/Favorites";
 import ContactFooter from "./components/ContactFooter";
-import ItemModal from "./components/ItemModal";
+
+const ItemModal = lazy(() => import("./components/ItemModal"));
 
 function App() {
-  const [entered, setEntered] = useState(false);
+  const [isLoading, setIsLoading] = useState(() => document.readyState !== "complete");
+  const [entered, setEntered] = useState(() => Boolean(window.location.hash));
+  const [showIntro, setShowIntro] = useState(() => !window.location.hash);
   const [selectedItem, setSelectedItem] = useState(null);
   const cursorGlitterLayerRef = useRef(null);
 
   useEffect(() => {
-    if (window.matchMedia("(pointer: coarse)").matches) {
+    if (!isLoading) return undefined;
+    let secondFrame = 0;
+    const firstFrame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(() => setIsLoading(false));
+    });
+    return () => {
+      window.cancelAnimationFrame(firstFrame);
+      if (secondFrame) window.cancelAnimationFrame(secondFrame);
+    };
+  }, [isLoading]);
+
+  useEffect(() => {
+    if (!entered) return undefined;
+    const timer = window.setTimeout(() => setShowIntro(false), 850);
+    return () => window.clearTimeout(timer);
+  }, [entered]);
+
+  useEffect(() => {
+    if (window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 768) {
       return undefined;
     }
 
@@ -55,66 +76,91 @@ function App() {
     return () => window.removeEventListener("pointermove", move);
   }, []);
 
+  // Bidirectional smooth section transitions when scrolling up and down (compositor-only, zero scroll-frame JS loop)
   useEffect(() => {
-    if (!entered || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const sections = Array.from(document.querySelectorAll(".portfolio-main > *"));
+    if (!sections.length) return undefined;
+    const revealTargets = Array.from(document.querySelectorAll(
+      [
+        "#home .hero-backdrop-title-wrap", "#home .portrait-frame-wrapper", "#home .hero-bottom-ornament", "#home .floating-art-item",
+        "#about .section-title-wrapper", "#about .cv-hello", "#about .cv-portrait-slot", "#about .cv-bio", "#about .cv-resume-download", "#about .cv-card",
+        "#projects .psp-header-container", "#projects .gal-stage", "#projects .gal-caption-row", "#projects .gal-lamp", "#projects .gal-crown",
+        "#skills .techstack-inner-container > .section-title-wrapper", "#skills .tech-category-pills", "#skills .workstation-stage",
+        "#achievements .ach-panel-wrap", "#achievements .ach-card",
+        "#contact .section-title-wrapper", "#contact .contact-form-wrapper", "#contact .contact-divider", "#contact .contact-links", "#contact .copyright"
+      ].join(", ")
+    ));
+    const sectionOrder = new Map();
+    revealTargets.forEach((target) => {
+      target.classList.add("scroll-reveal-target");
+      const section = target.closest("#home, #about, #projects, #skills, #achievements, #contact");
+      const sectionId = section?.id || "default";
+      const order = sectionOrder.get(sectionId) || 0;
+      target.style.setProperty("--scroll-reveal-delay", `${Math.min(order * 45, 180)}ms`);
+      sectionOrder.set(sectionId, order + 1);
+    });
 
-    const scenes = Array.from(document.querySelectorAll(".portfolio-main > *"));
-    let frame = 0;
-    const easedPositions = new WeakMap();
-    const clampSigned = (value) => Math.max(-1, Math.min(1, value));
-    const update = () => {
-      frame = 0;
-      const viewport = window.innerHeight || 1;
-      let needsAnotherFrame = false;
-      scenes.forEach((scene) => {
-        const rect = scene.getBoundingClientRect();
-        const center = rect.top + rect.height * .5;
-        const targetProgress = clampSigned((viewport * .5 - center) / (viewport * .9));
-        const previousProgress = easedPositions.get(scene);
-        const scrollProgress = previousProgress === undefined
-          ? targetProgress
-          : previousProgress + (targetProgress - previousProgress) * .1;
-        easedPositions.set(scene, scrollProgress);
-        if (Math.abs(targetProgress - scrollProgress) > .0015) needsAnotherFrame = true;
-        const progress = 1 - Math.abs(scrollProgress);
-        const offset = scrollProgress * 34;
-        scene.classList.add("scroll-reactive");
-        scene.style.setProperty("--scene-progress", progress.toFixed(3));
-        scene.style.setProperty("--scene-offset", `${offset.toFixed(1)}px`);
-        scene.style.setProperty("--scene-title-offset", `${(offset * .55).toFixed(1)}px`);
-        scene.style.setProperty("--scene-title-reverse-offset", `${(-offset * .55).toFixed(1)}px`);
-        scene.style.setProperty("--scene-project-active-lift", `${(-offset * 1.5).toFixed(1)}px`);
-        scene.style.setProperty("--scene-project-side-lift", `${(offset * .7).toFixed(1)}px`);
-        scene.style.setProperty("--scene-project-tilt", `${(scrollProgress * 2).toFixed(2)}deg`);
-        scene.style.setProperty("--scene-scale", (1.006 - Math.abs(scrollProgress) * .014).toFixed(4));
-      });
-      if (needsAnotherFrame && !frame) frame = window.requestAnimationFrame(update);
-    };
-    const requestUpdate = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
+    // Section roots remain stable; individual content blocks own their repeatable in/out state.
+    sections.forEach((section) => section.classList.add("is-in-view"));
 
-    update();
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      revealTargets.forEach((target) => target.classList.add("is-scroll-revealed"));
+      return undefined;
+    }
+
+    const itemObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          target.classList.toggle("is-scroll-revealed", isIntersecting);
+        });
+      },
+      { rootMargin: "-6% 0px -6% 0px", threshold: 0.01 }
+    );
+
+    revealTargets.forEach((target) => itemObserver.observe(target));
+
     return () => {
-      window.removeEventListener("scroll", requestUpdate);
-      window.removeEventListener("resize", requestUpdate);
-      if (frame) window.cancelAnimationFrame(frame);
+      itemObserver.disconnect();
+      revealTargets.forEach((target) => {
+        target.classList.remove("scroll-reveal-target", "is-scroll-revealed");
+        target.style.removeProperty("--scroll-reveal-delay");
+      });
     };
-  }, [entered]);
+  }, []);
+
   return (
     <div className="app">
+      {isLoading && (
+        <div className="loading-screen" role="status" aria-label="Loading Chesca’s Portfolio">
+          <svg className="loading-flower" viewBox="0 0 100 100" aria-hidden="true">
+            <g className="loading-flower-petals">
+              <ellipse cx="50" cy="25" rx="9" ry="19" />
+              <ellipse cx="50" cy="25" rx="9" ry="19" transform="rotate(45 50 50)" />
+              <ellipse cx="50" cy="25" rx="9" ry="19" transform="rotate(90 50 50)" />
+              <ellipse cx="50" cy="25" rx="9" ry="19" transform="rotate(135 50 50)" />
+              <ellipse cx="50" cy="25" rx="9" ry="19" transform="rotate(180 50 50)" />
+              <ellipse cx="50" cy="25" rx="9" ry="19" transform="rotate(225 50 50)" />
+              <ellipse cx="50" cy="25" rx="9" ry="19" transform="rotate(270 50 50)" />
+              <ellipse cx="50" cy="25" rx="9" ry="19" transform="rotate(315 50 50)" />
+            </g>
+            <circle className="loading-flower-center" cx="50" cy="50" r="12" />
+          </svg>
+          <span>Loading Chesca’s Portfolio</span>
+        </div>
+      )}
       <div className="nav-curtain-transition" aria-hidden="true">
         <span className="nav-curtain-panel left" />
         <span className="nav-curtain-panel right" />
       </div>
       <div className="cursor-glitter-layer" ref={cursorGlitterLayerRef} aria-hidden="true" />
       {/* Animated Starry Canvas Background */}
-      <StarryBackground />
+      <StarryBackground paused={!entered || Boolean(selectedItem)} />
       <FloralWallpaper />
       <Navbar />
-      <IntroScreen entered={entered} setEntered={setEntered} />
+      {showIntro && <IntroScreen entered={entered} setEntered={setEntered} />}
       <main className="portfolio-main">
         <Hero onSelectItem={(item) => setSelectedItem(item)} />
         <Gallery />
@@ -123,7 +169,11 @@ function App() {
         <Favorites onSelectItem={(item) => setSelectedItem(item)} />
         <ContactFooter />
       </main>
-      <ItemModal item={selectedItem} onClose={() => setSelectedItem(null)} />
+      {selectedItem && (
+        <Suspense fallback={null}>
+          <ItemModal item={selectedItem} onClose={() => setSelectedItem(null)} />
+        </Suspense>
+      )}
     </div>
   );
 }

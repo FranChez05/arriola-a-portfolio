@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { getResponsiveImageProps } from "../imageAssets";
 
 const ItemModal = ({ item, onClose }) => {
   useEffect(() => {
@@ -28,7 +29,7 @@ const ItemModal = ({ item, onClose }) => {
 
           {/* LEFT: 1:1 SQUARE PICTURE */}
           <div className="modal-1b1-img-wrapper">
-            <img src={item.image} alt={item.title} className="modal-1b1-img" />
+            <img src={item.image} {...getResponsiveImageProps(item.image, "(max-width: 700px) 92vw, 480px")} alt={item.title} className="modal-1b1-img" decoding="async" />
           </div>
 
           {/* RIGHT: DETAILED PROFILE INFORMATION */}
@@ -91,7 +92,7 @@ const ItemModal = ({ item, onClose }) => {
           <button type="button" className="modal-close" onClick={onClose} aria-label="Close modal">
             ×
           </button>
-          <img src={item.image} alt={item.title} className="modal-img" />
+          <img src={item.image} {...getResponsiveImageProps(item.image, "(max-width: 700px) 92vw, 760px")} alt={item.title} className="modal-img" decoding="async" />
           <span className="modal-category">{item.category}</span>
           <h3>{item.title}</h3>
           <p>{item.description}</p>

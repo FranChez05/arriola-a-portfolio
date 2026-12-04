@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useRef } from "react";
 
 // Square (1:1) portrait. Swap for any photo you like: the frame tilts toward the cursor.
-import me1 from "../img/id.jpg";
+import me1 from "../img/id.webp";
 import GoldButterflies from "./GoldButterflies";
 import GoldGlitterBackdrop from "./GoldGlitterBackdrop";
 import SectionCorners from "./SectionCorners";
+import { getResponsiveImageProps } from "../imageAssets";
+import initSectionAnimations from "./scrollAnimations";
 
 /* ------------------------------------------------------------------
    EDIT YOUR DETAILS HERE (everything in [brackets] is a placeholder)
@@ -81,7 +83,11 @@ const FollowingPortrait = ({ photo, name, role }) => {
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return undefined;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (
+      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+      (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ||
+      window.innerWidth <= 768
+    ) return undefined;
 
     const target = { x: 0, y: 0 };
     const cur = { x: 0, y: 0 };
@@ -137,7 +143,7 @@ const FollowingPortrait = ({ photo, name, role }) => {
     <div className="cv-portrait" ref={rootRef} style={{ "--nx": 0, "--ny": 0 }}>
       <div className="cv-portrait-frame">
         <div className="cv-portrait-window">
-          <img className="cv-portrait-img" src={photo} alt={`${name} portrait`} draggable="false" />
+          <img className="cv-portrait-img" src={photo} {...getResponsiveImageProps(photo, "(max-width: 600px) 84vw, 360px")} alt={`${name} portrait`} loading="lazy" decoding="async" draggable="false" />
         </div>
       </div>
       <p className="cv-caption">
@@ -166,6 +172,9 @@ const Gallery = () => {
     skillsSection.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  // come-in / come-out animation for all sections
+  useEffect(() => initSectionAnimations(), []);
+
   // entrance transitions when the section scrolls into view
   useEffect(() => {
     const node = sectionRef.current;
@@ -180,7 +189,7 @@ const Gallery = () => {
           io.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.01, rootMargin: "320px 0px" }
     );
     io.observe(node);
     return () => io.disconnect();
@@ -201,7 +210,8 @@ const Gallery = () => {
         return;
       }
       const cardGap = Number.parseFloat(window.getComputedStyle(middleColumn).rowGap) || 0;
-      const stackHeight = educationCard.getBoundingClientRect().height + contactCard.getBoundingClientRect().height + cardGap;
+      // offsetHeight ignores scale animations, so the measurement stays exact
+      const stackHeight = educationCard.offsetHeight + contactCard.offsetHeight + cardGap;
       section.style.setProperty("--about-stack-height", `${Math.ceil(stackHeight)}px`);
     };
 
@@ -217,7 +227,7 @@ const Gallery = () => {
   }, []);
   return (
     <section ref={sectionRef} className={"container about-cv" + (visible ? " is-visible" : "")} id="about">
-      
+
       <GoldButterflies />
       <GoldGlitterBackdrop />
       <SectionCorners />
@@ -367,17 +377,3 @@ const Gallery = () => {
 };
 
 export default Gallery;
-
-
-
-
-
-
-
-
-
-
-
-
-
-

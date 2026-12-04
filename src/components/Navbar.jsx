@@ -72,18 +72,33 @@ const triggerNavCurtain = (event) => {
   event.preventDefault();
   window.clearTimeout(curtainTimer);
   curtain.classList.remove("is-covering", "is-opening");
+  const navigate = () => {
+    const previousBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = "auto";
+    window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY);
+    document.documentElement.style.scrollBehavior = previousBehavior;
+    window.history.pushState(null, "", `#${targetId}`);
+    window.dispatchEvent(new Event("scroll"));
+  };
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    navigate();
+    return;
+  }
+
   void curtain.offsetWidth;
   curtain.classList.add("is-covering");
 
   curtainTimer = window.setTimeout(() => {
-    document.documentElement.style.scrollBehavior = "auto";
-    window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY);
-    document.documentElement.style.removeProperty("scroll-behavior");
-    window.history.pushState(null, "", `#${targetId}`);
+    curtainTimer = undefined;
+    navigate();
     curtain.classList.remove("is-covering");
     curtain.classList.add("is-opening");
-    curtainTimer = window.setTimeout(() => curtain.classList.remove("is-opening"), 760);
-  }, 680);
+    curtainTimer = window.setTimeout(() => {
+      curtain.classList.remove("is-opening");
+      curtainTimer = undefined;
+    }, 760);
+  }, 660);
 };
 
 const Navbar = () => {
@@ -91,6 +106,8 @@ const Navbar = () => {
   const [navVisible, setNavVisible] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
   const musicAudioRef = useRef(null);
+  const activeSectionRef = useRef("home");
+  const navVisibleRef = useRef(false);
   const [theme, setTheme] = useState(() => {
     try {
       return window.localStorage.getItem("portfolio-theme") || "dark";
@@ -109,22 +126,43 @@ const Navbar = () => {
   }, [theme]);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId = 0;
+    const updateScrollState = () => {
+      rafId = 0;
       const homeSection = document.getElementById("home");
-      setNavVisible(homeSection ? homeSection.getBoundingClientRect().bottom <= 0 : window.scrollY > 16);
-      const sections = navItems.map((item) => document.getElementById(item.id));
-      const scrollPosition = window.scrollY + 220;
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i];
-        if (section && section.offsetTop <= scrollPosition) {
-          setActiveSection(navItems[i].id);
+      const nextVisible = homeSection ? homeSection.getBoundingClientRect().bottom <= 0 : window.scrollY > 16;
+      if (nextVisible !== navVisibleRef.current) {
+        navVisibleRef.current = nextVisible;
+        setNavVisible(nextVisible);
+      }
+
+      const threshold = Math.max(160, Math.round(window.innerHeight * 0.35));
+      let nextActive = "home";
+      for (let i = navItems.length - 1; i >= 0; i--) {
+        const section = document.getElementById(navItems[i].id);
+        if (section && section.getBoundingClientRect().top <= threshold) {
+          nextActive = navItems[i].id;
           break;
         }
       }
+      if (nextActive !== activeSectionRef.current) {
+        activeSectionRef.current = nextActive;
+        setActiveSection(nextActive);
+      }
     };
-    handleScroll();
+
+    const handleScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateScrollState);
+    };
+
+    updateScrollState();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
@@ -242,5 +280,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-
-

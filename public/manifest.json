@@ -3,9 +3,9 @@
   "name": "Chesca's Portfolio",
   "icons": [
     {
-      "src": "flower-logo.png",
-      "type": "image/png",
-      "sizes": "722x747",
+      "src": "flower-logo.webp",
+      "type": "image/webp",
+      "sizes": "256x256",
       "purpose": "any"
     }
   ],

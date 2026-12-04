@@ -571,7 +571,7 @@ const TechStack = () => {
           io.disconnect();
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.01, rootMargin: "320px 0px" }
     );
     io.observe(node);
     return () => io.disconnect();

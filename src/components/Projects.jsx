@@ -1,53 +1,54 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 // Same paintings used in the hero (p1, p2, p5, p6) — adjust the extension if yours differ
-import p1 from "../img/1p.png";
-import p2 from "../img/2p.png";
-import p5 from "../img/5p.png";
-import p6 from "../img/6p.png";
-import ts1 from "../img/ts1.png";
-import ts2 from "../img/ts2.png";
-import ts3 from "../img/ts3.png";
-import ts4 from "../img/ts4.png";
-import ts5 from "../img/ts5.png";
-import ts6 from "../img/ts6.png";
-import ts7 from "../img/ts7.png";
-import ts8 from "../img/ts8.png";
-import ts9 from "../img/ts9.png";
-import is1 from "../img/is1.png";
-import is2 from "../img/is2.png";
-import is3 from "../img/is3.png";
-import is4 from "../img/is4.png";
-import is5 from "../img/is5.png";
-import is6 from "../img/is6.png";
-import is7 from "../img/is7.png";
-import is8 from "../img/is8.png";
-import is9 from "../img/is9.png";
-import is10 from "../img/is10.png";
-import is11 from "../img/is11.png";
-import is12 from "../img/is12.png";
-import is13 from "../img/is13.png";
-import is14 from "../img/is14.png";
-import is15 from "../img/is15.png";
-import is16 from "../img/is16.png";
-import is17 from "../img/is17.png";
-import is18 from "../img/is18.png";
-import is19 from "../img/is19.png";
-import bm1 from "../img/bm1.png";
-import bm2 from "../img/bm2.png";
-import bm3 from "../img/bm3.png";
-import bm4 from "../img/bm4.png";
-import bm5 from "../img/bm5.png";
-import bm6 from "../img/bm6.png";
-import pe1 from "../img/pe1.png";
-import pe2 from "../img/pe2.png";
-import pe3 from "../img/pe3.png";
-import pe4 from "../img/pe4.png";
-import pe5 from "../img/pe5.png";
-import pe6 from "../img/pe6.png";
-import pe7 from "../img/pe7.png";
-import pe8 from "../img/pe8.png";
-import pe9 from "../img/pe9.png";
+import p1 from "../img/1p.webp";
+import p2 from "../img/2p.webp";
+import p5 from "../img/5p.webp";
+import p6 from "../img/6p.webp";
+import ts1 from "../img/ts1.webp";
+import ts2 from "../img/ts2.webp";
+import ts3 from "../img/ts3.webp";
+import ts4 from "../img/ts4.webp";
+import ts5 from "../img/ts5.webp";
+import ts6 from "../img/ts6.webp";
+import ts7 from "../img/ts7.webp";
+import ts8 from "../img/ts8.webp";
+import ts9 from "../img/ts9.webp";
+import is1 from "../img/is1.webp";
+import is2 from "../img/is2.webp";
+import is3 from "../img/is3.webp";
+import is4 from "../img/is4.webp";
+import is5 from "../img/is5.webp";
+import is6 from "../img/is6.webp";
+import is7 from "../img/is7.webp";
+import is8 from "../img/is8.webp";
+import is9 from "../img/is9.webp";
+import is10 from "../img/is10.webp";
+import is11 from "../img/is11.webp";
+import is12 from "../img/is12.webp";
+import is13 from "../img/is13.webp";
+import is14 from "../img/is14.webp";
+import is15 from "../img/is15.webp";
+import is16 from "../img/is16.webp";
+import is17 from "../img/is17.webp";
+import is18 from "../img/is18.webp";
+import is19 from "../img/is19.webp";
+import bm1 from "../img/bm1.webp";
+import bm2 from "../img/bm2.webp";
+import bm3 from "../img/bm3.webp";
+import bm4 from "../img/bm4.webp";
+import bm5 from "../img/bm5.webp";
+import bm6 from "../img/bm6.webp";
+import pe1 from "../img/pe1.webp";
+import pe2 from "../img/pe2.webp";
+import pe3 from "../img/pe3.webp";
+import pe4 from "../img/pe4.webp";
+import pe5 from "../img/pe5.webp";
+import pe6 from "../img/pe6.webp";
+import pe7 from "../img/pe7.webp";
+import pe8 from "../img/pe8.webp";
+import pe9 from "../img/pe9.webp";
+import { getResponsiveImageProps } from "../imageAssets";
 
 /* Your hero paintings already come with gold frames, so they are shown as-is.
    If a painting is a bare picture with NO frame, set this to true to wrap it in a CSS gold frame. */
@@ -280,35 +281,41 @@ const Section = ({ num, label, children }) => (
   </section>
 );
 
-const Painting = ({ src, alt, className = "", loading = "lazy" }) =>
+const Painting = ({ src, alt, className = "", loading = "eager" }) =>
   ADD_GOLD_FRAME ? (
     <span className="gal-frame">
-      <img src={src} alt={alt} className={`gal-img ${className}`} loading={loading} decoding="async" draggable="false" />
+      <img src={src} {...getResponsiveImageProps(src, "(max-width: 700px) 92vw, (max-width: 1100px) 72vw, 820px")} alt={alt} className={`gal-img ${className}`} loading={loading} decoding="async" draggable="false" />
     </span>
   ) : (
-    <img src={src} alt={alt} className={`gal-img gal-img-bare ${className}`} loading={loading} decoding="async" draggable="false" />
+    <img src={src} {...getResponsiveImageProps(src, "(max-width: 700px) 92vw, (max-width: 1100px) 72vw, 820px")} alt={alt} className={`gal-img gal-img-bare ${className}`} loading={loading} decoding="async" draggable="false" />
   );
 
 const mod = (n, m) => ((n % m) + m) % m;
-const SLOTS = [-3, -2, -1, 0, 1, 2, 3]; // rendered positions around the selected painting
+const SLOTS_DESKTOP = [-2, -1, 0, 1, 2];
+const SLOTS_MOBILE = [-1, 0, 1];
 
 const Projects = () => {
   const total = projectsData.length;
+  const stageRef = useRef(null);
+  const slots = typeof window !== "undefined" && window.matchMedia("(max-width: 768px), (pointer: coarse)").matches
+    ? SLOTS_MOBILE
+    : SLOTS_DESKTOP;
 
   // `pos` is an ever-growing counter: the strip glides one slot per step, forever, in either direction
   const [pos, setPos] = useState(0);
-  const [drag, setDrag] = useState({ x: 0, active: false });
+  const [isDragging, setIsDragging] = useState(false);
   const [hover, setHover] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
   const [reduced] = useState(
     () => typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
   const [openProject, setOpenProject] = useState(null);
+  const [sectionVisible, setSectionVisible] = useState(false);
   const [lb, setLb] = useState(null); // gallery lightbox: index of the picture shown large
   const lbRef = useRef(null);
   lbRef.current = lb;
 
-  const gesture = useRef({ startX: 0, moved: false, off: NaN });
+  const gesture = useRef({ active: false, startX: 0, dx: 0, moved: false, off: NaN });
 
   const activeIndex = mod(pos, total);
   const active = projectsData[activeIndex];
@@ -324,7 +331,18 @@ const Projects = () => {
     return () => document.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lb, shots.length]);
-  const paused = hover || drag.active || !!openProject || tabHidden || reduced;
+  const paused = hover || isDragging || !!openProject || tabHidden || reduced || !sectionVisible;
+
+  useEffect(() => {
+    const section = document.getElementById("projects");
+    if (!section || !("IntersectionObserver" in window)) {
+      setSectionVisible(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(([entry]) => setSectionVisible(entry.isIntersecting), { rootMargin: "120px" });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   /* ---------- navigation ---------- */
   const step = (d) => setPos((p) => p + d);
@@ -359,16 +377,24 @@ const Projects = () => {
   }, []);
 
   /* ---------- drag / swipe the whole strip ---------- */
+  const setStageDragX = (dx) => {
+    if (stageRef.current) {
+      stageRef.current.style.setProperty("--dx", `${dx}px`);
+    }
+  };
+
   const onPointerDown = (e) => {
     if (openProject || e.target.closest("button")) return;
     const slide = e.target.closest("[data-off]");
-    gesture.current = { startX: e.clientX, moved: false, off: slide ? Number(slide.dataset.off) : NaN };
-    setDrag({ x: 0, active: true });
+    gesture.current = { active: true, startX: e.clientX, dx: 0, moved: false, off: slide ? Number(slide.dataset.off) : NaN };
+    setStageDragX(0);
+    setIsDragging(true);
   };
 
   const onPointerMove = (e) => {
-    if (!drag.active) return;
+    if (!gesture.current.active) return;
     const dx = e.clientX - gesture.current.startX;
+    gesture.current.dx = dx;
     if (!gesture.current.moved && Math.abs(dx) > 6) {
       gesture.current.moved = true;
       try {
@@ -377,14 +403,16 @@ const Projects = () => {
         /* ignore */
       }
     }
-    setDrag({ x: dx, active: true });
+    setStageDragX(dx);
   };
 
   const onPointerUp = () => {
-    if (!drag.active) return;
-    const dx = drag.x;
-    const { moved, off } = gesture.current;
-    setDrag({ x: 0, active: false }); // the strip glides from where it was released
+    if (!gesture.current.active) return;
+    const { dx, moved, off } = gesture.current;
+    gesture.current.active = false;
+    gesture.current.dx = 0;
+    setStageDragX(0);
+    setIsDragging(false); // the strip glides from where it was released
     if (moved && Math.abs(dx) > SWIPE_PX) {
       step(dx < 0 ? 1 : -1);
     } else if (!moved) {
@@ -393,7 +421,12 @@ const Projects = () => {
     }
   };
 
-  const onPointerCancel = () => setDrag({ x: 0, active: false });
+  const onPointerCancel = () => {
+    gesture.current.active = false;
+    gesture.current.dx = 0;
+    setStageDragX(0);
+    setIsDragging(false);
+  };
 
   const onKeyDown = (e) => {
     if (e.key === "Enter" || e.key === " ") {
@@ -440,8 +473,9 @@ const Projects = () => {
 
       {/* ===== THE STRIP OF PAINTINGS (game-select style) ===== */}
       <div
-        className={`gal-stage${drag.active && gesture.current.moved ? " is-dragging" : ""}`}
-        style={{ "--dx": `${drag.x}px` }}
+        ref={stageRef}
+        className={`gal-stage${isDragging && gesture.current.moved ? " is-dragging" : ""}`}
+        style={{ "--dx": "0px" }}
         tabIndex={0}
         role="group"
         aria-roledescription="carousel"
@@ -462,7 +496,7 @@ const Projects = () => {
           <span className="gal-lamp-head" />
         </div>
 
-        {SLOTS.map((k) => {
+        {slots.map((k) => {
           const base = pos + k;
           const p = projectsData[mod(base, total)];
           const abs = Math.abs(k);
@@ -619,7 +653,7 @@ const Projects = () => {
                   <div className="cs-gallery">
                     {shots.map((src, i) => (
                       <button key={i} type="button" className="cs-thumb" onClick={() => setLb(i)} aria-label={`Open picture ${i + 1}`}>
-                        <img src={src} alt={`${openProject.title} ${i + 1}`} loading="lazy" />
+                        <img src={src} {...getResponsiveImageProps(src, "(max-width: 700px) 44vw, (max-width: 1100px) 32vw, 320px")} alt={`${openProject.title} ${i + 1}`} loading="lazy" decoding="async" />
                       </button>
                     ))}
                   </div>
@@ -639,7 +673,7 @@ const Projects = () => {
 
           {lb !== null && (
             <div className="cs-lightbox" onClick={(e) => { e.stopPropagation(); setLb(null); }} role="dialog" aria-label="Gallery">
-              <img src={shots[lb]} alt="" onClick={(e) => e.stopPropagation()} />
+              <img src={shots[lb]} {...getResponsiveImageProps(shots[lb], "(max-width: 700px) 94vw, 900px")} alt="" decoding="async" onClick={(e) => e.stopPropagation()} />
               {shots.length > 1 && (
                 <>
                   <button type="button" className="cs-lb-nav cs-lb-prev" onClick={(e) => { e.stopPropagation(); lbStep(-1); }} aria-label="Previous picture">‹</button>

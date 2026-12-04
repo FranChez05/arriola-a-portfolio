@@ -1,26 +1,27 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import GoldButterflies from "./GoldButterflies";
+import { getResponsiveImageProps } from "../imageAssets";
 
 /* ------------------------------------------------------------------
    Flower cut-outs (transparent sprite sheet made from your flower image).
-   Put blue-flowers.png in src/img.
+   Use the 480w sheet so sprite memory stays light on mobile devices.
 ------------------------------------------------------------------- */
-import flowerSheet from "../img/blue-flowers.png";
+import flowerSheet from "../img/responsive/blue-flowers-480.webp";
 
 /* ------------------------------------------------------------------
    PLACEHOLDER IMAGES: swap these for your own certificate / award photos
 ------------------------------------------------------------------- */
-import aw1 from "../img/aw1.png";
-import aw1_2 from "../img/aw1.2.png";
-import aw1_3 from "../img/aw1.3.png";
-import aw1_1 from "../img/aw.1.1.png";
-import aw2 from "../img/aw2.png";
-import aw3 from "../img/aw3.png";
-import aw4 from "../img/aw4.png";
-import aw5 from "../img/aw5.png";
-import aw6 from "../img/aw6.png";
-import aw7 from "../img/aw7.png";
+import aw1 from "../img/aw1.webp";
+import aw1_2 from "../img/aw1.2.webp";
+import aw1_3 from "../img/aw1.3.webp";
+import aw1_1 from "../img/aw.1.1.webp";
+import aw2 from "../img/aw2.webp";
+import aw3 from "../img/aw3.webp";
+import aw4 from "../img/aw4.webp";
+import aw5 from "../img/aw5.webp";
+import aw6 from "../img/aw6.webp";
+import aw7 from "../img/aw7.webp";
 
 /* ------------------------------------------------------------------
    EDIT YOUR ACHIEVEMENTS HERE (odd cards run down the left, even down the right; add as many as you like)
@@ -112,17 +113,18 @@ const DEPTHS = [
 ];
 
 /* Flowers are spread over a jittered grid so they cover top, sides, centre and bottom without clumping. */
-const buildFlowers = () => {
+const buildFlowers = (compact) => {
   const rand = mulberry32(2024);
   const between = (a, b) => a + rand() * (b - a);
   const sign = () => (rand() < 0.5 ? -1 : 1);
-  const COLS = 8;
-  const ROWS = 12;
+  const COLS = compact ? 4 : 5;
+  const ROWS = compact ? 5 : 8;
+  const skipRate = compact ? 0.28 : 0.22;
   const list = [];
   let n = 0;
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
-      if (rand() < 0.22) continue; /* leave a few gaps so it never feels crowded */
+      if (rand() < skipRate) continue; /* leave a few gaps so it never feels crowded */
       const roll = rand();
       const depth = roll < DEPTHS[0].weight ? DEPTHS[0] : roll < DEPTHS[0].weight + DEPTHS[1].weight ? DEPTHS[1] : DEPTHS[2];
       const [sx, sy, sw, sh] = SPRITES[n++ % SPRITES.length];
@@ -154,12 +156,13 @@ const buildFlowers = () => {
 };
 
 /* a few very faint static vertical hairlines, like the backdrop in the reference */
-const buildHairs = () => {
+const buildHairs = (compact) => {
   const rand = mulberry32(31);
   const between = (a, b) => a + rand() * (b - a);
-  return Array.from({ length: 26 }, (_, i) => ({
+  const count = compact ? 8 : 16;
+  return Array.from({ length: count }, (_, i) => ({
     id: `h-${i}`,
-    x: ((i + between(0.1, 0.9)) / 26) * 100,
+    x: ((i + between(0.1, 0.9)) / count) * 100,
     top: between(0, 70),
     h: between(18, 60),
     o: between(0.1, 0.32)
@@ -183,6 +186,10 @@ const Favorites = () => {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [closing, setClosing] = useState(false);
   const [shown, setShown] = useState(() => new Set());
+  const compactMode = useMemo(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 768px), (pointer: coarse)").matches,
+    []
+  );
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -191,6 +198,7 @@ const Favorites = () => {
     if (!section || !track || !fill) return undefined;
 
     let raf = 0;
+    let sectionNear = false;
     const update = () => {
       raf = 0;
       const rect = section.getBoundingClientRect();
@@ -199,21 +207,42 @@ const Favorites = () => {
       track.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
     };
     const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(update);
+      if (sectionNear && !raf) raf = requestAnimationFrame(update);
     };
 
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
+    let observer;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(([entry]) => {
+        sectionNear = entry.isIntersecting;
+        section.classList.toggle("motion-active", sectionNear);
+        if (sectionNear) {
+          update();
+          window.addEventListener("scroll", schedule, { passive: true });
+        } else {
+          window.removeEventListener("scroll", schedule);
+          if (raf) cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      }, { rootMargin: "100px 0px" });
+      observer.observe(section);
+    } else {
+      sectionNear = true;
+      section.classList.add("motion-active");
+      update();
+      window.addEventListener("scroll", schedule, { passive: true });
+    }
     window.addEventListener("resize", schedule);
     return () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      observer?.disconnect();
+      section.classList.remove("motion-active");
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
 
-  const flowers = useMemo(buildFlowers, []);
-  const hairs = useMemo(buildHairs, []);
+  const flowers = useMemo(() => buildFlowers(compactMode), [compactMode]);
+  const hairs = useMemo(() => buildHairs(compactMode), [compactMode]);
   const activeIndex = ACHIEVEMENTS.findIndex((a) => a.id === activeId);
   const active = activeIndex >= 0 ? ACHIEVEMENTS[activeIndex] : null;
   const activeImages = active ? active.images || [active.image] : [];
@@ -236,7 +265,7 @@ const Favorites = () => {
           return next;
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+      { threshold: 0.01, rootMargin: "320px 0px" }
     );
     cardRefs.current.forEach((el) => el && io.observe(el));
     return () => io.disconnect();
@@ -249,8 +278,12 @@ const Favorites = () => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
 
     const cards = cardRefs.current;
+    const touchDevice = window.matchMedia("(pointer: coarse)").matches;
+    const visibleCards = new Set();
+    const cardIndexes = new Map(cards.map((card, index) => [card, index]));
     let raf = 0;
     let p = 0;
+    let sectionNear = false;
 
     const read = () => {
       const vh = window.innerHeight;
@@ -260,12 +293,17 @@ const Favorites = () => {
     };
 
     const apply = (vh) => {
+      if (touchDevice) return;
       el.style.setProperty("--p", p.toFixed(1));
-      cards.forEach((c, i) => {
+      const positions = Array.from(visibleCards, (c) => {
+        const i = cardIndexes.get(c);
         const par = c && c.firstElementChild;
-        if (!par) return;
+        if (!par) return null;
         const cr = c.getBoundingClientRect();
         const d = (vh / 2 - (cr.top + cr.height / 2)) * CARD_DEPTH[i % CARD_DEPTH.length];
+        return { par, d };
+      }).filter(Boolean);
+      positions.forEach(({ par, d }) => {
         par.style.setProperty("--py", `${Math.max(-60, Math.min(60, d)).toFixed(1)}px`);
       });
     };
@@ -277,19 +315,55 @@ const Favorites = () => {
     };
 
     const kick = () => {
-      if (!raf) raf = requestAnimationFrame(frame);
+      if (!touchDevice && sectionNear && !raf) raf = requestAnimationFrame(frame);
     };
 
-    const vh0 = read();
-    apply(vh0);
+    let sectionObserver;
+    let cardObserver;
+    if ("IntersectionObserver" in window) {
+      sectionObserver = new IntersectionObserver(([entry]) => {
+        sectionNear = entry.isIntersecting;
+        if (sectionNear) kick();
+        else if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      }, { rootMargin: "100px 0px" });
+      cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) visibleCards.add(target);
+          else visibleCards.delete(target);
+          target.classList.toggle("motion-paused", !isIntersecting);
+        });
+        if (!touchDevice) kick();
+      }, { rootMargin: "140px 0px" });
+      sectionObserver.observe(el);
+      cards.forEach((card) => {
+        if (!card) return;
+        card.classList.add("motion-paused");
+        cardObserver.observe(card);
+      });
+    } else {
+      sectionNear = true;
+      cards.forEach((card) => {
+        if (!card) return;
+        visibleCards.add(card);
+        card.classList.remove("motion-paused");
+      });
+      apply(read());
+    }
 
-    window.addEventListener("scroll", kick, { passive: true });
-    window.addEventListener("resize", kick);
-    window.addEventListener("load", kick);
+    if (!touchDevice) {
+      window.addEventListener("scroll", kick, { passive: true });
+      window.addEventListener("resize", kick, { passive: true });
+    }
     return () => {
-      window.removeEventListener("scroll", kick);
-      window.removeEventListener("resize", kick);
-      window.removeEventListener("load", kick);
+      if (!touchDevice) {
+        window.removeEventListener("scroll", kick);
+        window.removeEventListener("resize", kick);
+      }
+      sectionObserver?.disconnect();
+      cardObserver?.disconnect();
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
@@ -461,7 +535,7 @@ const Favorites = () => {
               <span className="ach-card-par">
                 <span className="ach-card-float">
                   <span className="ach-card-frame">
-                    <img src={item.image} alt={item.title} loading="lazy" draggable="false" />
+                    <img src={item.image} {...getResponsiveImageProps(item.image, "(max-width: 700px) 88vw, 320px")} alt={item.title} loading="lazy" decoding="async" draggable="false" />
                     <span className="ach-card-cap">
                       <span className="ach-card-icon">{iconFor(item.category)}</span>
                       <span className="ach-card-text">
@@ -494,7 +568,7 @@ const Favorites = () => {
               </button>
 
               <div className="ach-modal-media">
-                <img key={`${active.id}-${activeImageIndex}`} src={activeImages[activeImageIndex]} alt={active.title} />
+                <img key={`${active.id}-${activeImageIndex}`} src={activeImages[activeImageIndex]} {...getResponsiveImageProps(activeImages[activeImageIndex], "(max-width: 700px) 92vw, 760px")} alt={active.title} loading="eager" decoding="async" />
                 {activeImages.length > 1 && (
                   <>
                     <button type="button" className="ach-image-nav prev" onClick={() => stepImage(-1)} aria-label="Previous capstone image">‹</button>

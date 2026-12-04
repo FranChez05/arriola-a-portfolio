@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Cinzel:wght@600;700&display=swap");
-
 /* ===== PROFESSIONAL DEVELOPER DESIGN SYSTEM (DEEP NAVY & WARM YELLOW ACCENTS) ===== */
 :root {
   --bg-dark: #070b16;
@@ -51,6 +49,7 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
+  background: radial-gradient(ellipse at 50% 30%, rgba(122, 92, 255, .07), rgba(108, 242, 255, .04) 36%, transparent 72%);
   pointer-events: none;
   z-index: 0;
 }
@@ -1291,12 +1290,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(7, 11, 22, 0.96);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: var(--bg-dark);
   z-index: 3000;
   padding: 24px;
-  cursor: pointer;
+  cursor: default;
   transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s ease;
 }
 
@@ -1308,9 +1305,7 @@ body {
 }
 
 .intro-container.landscape-layout {
-  background: rgba(11, 19, 41, 0.94);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: rgba(11, 19, 41, 0.96);
   border: 1.5px solid rgba(251, 191, 36, 0.35);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(251, 191, 36, 0.2);
   border-radius: 24px;
@@ -3362,7 +3357,7 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: #f3efdf url("./img/blue-gold-wallpaper.jpg") repeat;
+  background: #f3efdf url("./img/blue-gold-wallpaper.webp") repeat;
   background-size: 540px 304px;
   opacity: .78;
 }
@@ -4145,11 +4140,9 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: #040914 url("./img/blue-gold-wallpaper.jpg") repeat;
+  background: #040914 url("./img/blue-gold-wallpaper.webp") repeat;
   background-size: 540px 304px;
-  opacity: 0.16;
-  mix-blend-mode: soft-light;
-  filter: contrast(1.1) brightness(0.85);
+  opacity: 0.09;
 }
 
 /* ===== HOMEPAGE HERO SECTION ===== */
@@ -4726,7 +4719,7 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("./img/blue-gold-wallpaper.jpg") repeat;
+  background: url("./img/blue-gold-wallpaper.webp") repeat;
   background-size: 540px 304px;
   opacity: 0.9;
 }
@@ -5247,7 +5240,7 @@ body {
    (same layout as before, new design only)
    ====================================================================== */
 .intro-layer {
-  background: rgba(14, 26, 48, 0.8);
+  background: #0c1f3d;
 }
 
 .intro-container.landscape-layout {
@@ -6165,8 +6158,7 @@ body {
   height: 23px;
   color: #8a6a22;
   fill: currentColor;
-  filter: drop-shadow(0 1px 0 rgba(255, 252, 235, .95)) drop-shadow(0 -1px 0 rgba(90, 60, 10, .4));
-  transition: transform .25s ease, filter .25s ease;
+  transition: transform .2s ease;
 }
 
 #skills .keycap-3d:hover,
@@ -6177,7 +6169,6 @@ body {
 
 #skills .keycap-3d:hover .keycap-svg-label svg {
   transform: scale(1.12);
-  filter: drop-shadow(0 1px 0 rgba(255, 252, 235, .95)) drop-shadow(0 0 4px rgba(227, 197, 116, .95));
 }
 
 #skills .keycap-3d.pressed,
@@ -6434,8 +6425,8 @@ body {
 /* ---------- entrance choreography ---------- */
 #skills .reveal {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1);
+  transform: translateY(18px);
+  transition: opacity .48s cubic-bezier(.22, 1, .36, 1), transform .52s cubic-bezier(.22, 1, .36, 1);
 }
 
 #skills.is-visible .reveal {
@@ -6444,15 +6435,15 @@ body {
 }
 
 #skills .reveal-1 {
-  transition-delay: .05s;
+  transition-delay: .02s;
 }
 
 #skills .reveal-2 {
-  transition-delay: .25s;
+  transition-delay: .08s;
 }
 
 #skills .reveal-3 {
-  transition-delay: .45s;
+  transition-delay: .14s;
 }
 
 #skills.is-visible .gold-flourish {
@@ -7033,10 +7024,8 @@ body {
   color: #f1e6cd;
   background-color: #3d281a;
   background-image:
-    /* fine vertical grain */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .006' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .05 0 0 0 0 .03 0 0 0 0 .01 0 0 0 .75 -.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-    /* broad tonal variation of the boards */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .0016' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .09 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .05) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(90deg, rgba(255, 215, 170, .025) 0 8px, transparent 8px 34px),
     linear-gradient(180deg, #4a3020 0%, #3d281a 55%, #2f1e13 100%);
 }
 
@@ -7266,6 +7255,8 @@ body {
 .gal-slide.is-far {
   opacity: 0;
   pointer-events: none;
+  filter: none;
+  will-change: auto;
 }
 
 .gal-img {
@@ -7287,12 +7278,12 @@ body {
   width: auto;
   max-width: 86vw;
   object-fit: contain;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .55)) drop-shadow(0 14px 18px rgba(0, 0, 0, .5)) drop-shadow(0 34px 40px rgba(0, 0, 0, .35));
-  transition: filter .5s ease;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, .5));
+  transition: filter .4s ease;
 }
 
 .gal-slide.is-active .gal-img-main {
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .55)) drop-shadow(0 14px 18px rgba(0, 0, 0, .5)) drop-shadow(0 34px 40px rgba(0, 0, 0, .35)) brightness(1.04);
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, .55)) brightness(1.03);
 }
 
 /* optional CSS gold frame (only when ADD_GOLD_FRAME = true) */
@@ -8070,12 +8061,6 @@ body {
     right: 2%;
   }
 
-  .spark-3,
-  .spark-4,
-  .spark-6,
-  .spark-7 {
-    display: none;
-  }
 }
 
 @media (max-width: 480px) {
@@ -8826,8 +8811,8 @@ body {
 #about.is-visible .cv-reveal {
   opacity: 1;
   transform: none;
-  transition: opacity .6s ease, transform .6s ease, box-shadow .3s ease;
-  transition-delay: calc(var(--d, 0) * 90ms);
+  transition: opacity .46s cubic-bezier(.22, 1, .36, 1), transform .48s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease;
+  transition-delay: calc(var(--d, 0) * 50ms);
 }
 
 #about.is-visible .cv-card.cv-reveal:hover {
@@ -11487,8 +11472,8 @@ body {
   -webkit-tap-highlight-color: transparent;
   /* progressive reveal: fade + rise */
   opacity: 0;
-  transform: translate3d(0, 56px, 0);
-  transition: opacity 0.9s ease, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translate3d(0, 32px, 0);
+  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ach-card.is-in {
@@ -12016,7 +12001,7 @@ body {
   background-color: #0b1e39;
   background-image:
     linear-gradient(180deg, rgba(6, 20, 40, .68), rgba(7, 22, 43, .76)),
-    url("./assets/botanical-wallpaper.jpg");
+    url("./assets/botanical-wallpaper.webp");
   background-position: center, center;
   background-size: cover, cover;
   background-repeat: no-repeat;
@@ -13417,9 +13402,7 @@ body {
 }
 
 :root[data-theme="light"] .floral-wallpaper {
-  opacity: .22;
-  mix-blend-mode: multiply;
-  filter: contrast(.85) brightness(1.15) saturate(.7);
+  opacity: .14;
 }
 
 :root[data-theme="light"] .starry-canvas {
@@ -13437,7 +13420,7 @@ body {
   background-color: #f5f0e3;
   background-image:
     linear-gradient(180deg, rgba(255, 250, 235, .78), rgba(250, 244, 228, .88)),
-    url("./assets/botanical-wallpaper.jpg");
+    url("./assets/botanical-wallpaper.webp");
 }
 
 :root[data-theme="light"] #about .section-header {
@@ -13652,7 +13635,7 @@ body {
 /* Intro screen and all reusable cards, tabs, chips, and controls. */
 :root[data-theme="light"] .intro-layer {
   color: var(--theme-ink);
-  background: rgba(237, 230, 213, .88);
+  background: #0c1f3d;
 }
 
 :root[data-theme="light"] .intro-container.landscape-layout {
@@ -14154,6 +14137,13 @@ body {
     min-width: 0;
     padding-inline: 8px;
     font-size: .78rem;
+  }
+
+  .contact-link:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: max-content;
+    max-width: 100%;
   }
 
   .contact-link span {
@@ -15663,13 +15653,13 @@ body {
 #achievements .ach-fl {
   will-change: auto;
   transform:
-    translate3d(calc(var(--p) * var(--vx) * 1px + sin(var(--p) * var(--sf) * 1deg) * var(--sa) * 1px),
-      calc(var(--p) * var(--vy) * 1px), 0) rotate(calc(var(--r0) * 1deg + var(--p) * var(--rs) * 1deg));
+    translate3d(calc(var(--p, 0) * var(--vx) * 1px),
+      calc(var(--p, 0) * var(--vy) * 1px), 0) rotate(calc(var(--r0) * 1deg + var(--p, 0) * var(--rs) * 1deg));
 }
 
 #achievements .ach-dot {
   will-change: auto;
-  transform: translate3d(calc(sin(var(--p) * var(--sf) * 1deg) * var(--sa) * 1px), calc(var(--p) * var(--vy) * 1px), 0);
+  transform: translate3d(0, calc(var(--p, 0) * var(--vy) * 1px), 0);
 }
 
 /* cards: no blur at any time; "further back" cards are only a little dimmer */
@@ -15836,11 +15826,10 @@ body {
   border-radius: 26px;
   padding: 1.5px;
   pointer-events: none;
-  background: conic-gradient(from var(--ang), transparent 0 55%, rgba(240, 214, 142, .95) 75%, transparent 92%);
+  background: linear-gradient(135deg, rgba(240, 214, 142, .65), transparent 45%, rgba(240, 214, 142, .45));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: achRing 7s linear infinite;
 }
 
 #achievements .ach-panel {
@@ -16084,12 +16073,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   #achievements .ach-fl {
     transform:
-      translate3d(calc(var(--p) * var(--vx) * 1px + sin(var(--p) * var(--sf) * 1deg) * var(--sa) * 1px),
-        calc(var(--p) * var(--vy) * 1px), 0) rotate(calc(var(--r0) * 1deg + var(--p) * var(--rs) * 1deg));
+      translate3d(calc(var(--p, 0) * var(--vx) * 1px),
+        calc(var(--p, 0) * var(--vy) * 1px), 0) rotate(calc(var(--r0) * 1deg + var(--p, 0) * var(--rs) * 1deg));
   }
 
   #achievements .ach-dot {
-    transform: translate3d(calc(sin(var(--p) * var(--sf) * 1deg) * var(--sa) * 1px), calc(var(--p) * var(--vy) * 1px), 0);
+    transform: translate3d(0, calc(var(--p, 0) * var(--vy) * 1px), 0);
     animation: achFireflyFree var(--wdur) ease-in-out infinite;
     animation-delay: var(--wdel);
   }
@@ -16355,7 +16344,9 @@ body {
   box-shadow: none !important;
 }
 
-.nav-curtain-panel.right { transform: translateX(100%) !important; }
+.nav-curtain-panel.right {
+  transform: translateX(100%) !important;
+}
 
 .nav-curtain-transition.is-covering .nav-curtain-panel {
   transform: translateX(0) !important;
@@ -16384,8 +16375,11 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .nav-curtain-panel,
-  .nav-curtain-transition::before { transition: none !important; }
+  .nav-curtain-transition::before {
+    transition: none !important;
+  }
 }
 
 /* Reveal each framed hero picture in sequence while its outer frame keeps floating. */
@@ -16396,13 +16390,27 @@ body {
 }
 
 @keyframes heroFrameReveal {
-  from { opacity: 0; transform: translateY(22px) scale(.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .floating-art-item { animation: none !important; }
-  .floating-art-reveal { opacity: 1; animation: none; transform: none; }
+  .floating-art-item {
+    animation: none !important;
+  }
+
+  .floating-art-reveal {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
 }
 
 @media (max-width: 360px) {
@@ -16929,16 +16937,11 @@ body {
   padding-top: clamp(68px, 6vw, 82px);
 }
 
-/* Stable certificate spacing on phones; stop card bobbing from compressing visual gaps. */
+/* Stable certificate spacing on phones while keeping the visible card motion. */
 @media (max-width: 699px) {
   #achievements .ach-stage {
     row-gap: clamp(26px, 7vw, 34px);
     column-gap: clamp(14px, 4vw, 18px);
-  }
-
-  #achievements .ach-card-float {
-    animation: none !important;
-    transform: none !important;
   }
 }
 
@@ -17225,23 +17228,23 @@ body {
   border-color: #b8892f !important;
 }
 
-:root[data-theme="light"] #about .cv-card.cv-skills-card > a.cv-link-btn,
-:root[data-theme="light"] #about .cv-card.cv-skills-card > a.cv-link-btn:link,
-:root[data-theme="light"] #about .cv-card.cv-skills-card > a.cv-link-btn:visited,
-:root[data-theme="light"] #about .cv-card.cv-skills-card > a.cv-link-btn:hover,
-:root[data-theme="light"] #about .cv-card.cv-skills-card > a.cv-link-btn:focus,
-:root[data-theme="light"] #about .cv-card.cv-skills-card > a.cv-link-btn:active {
+:root[data-theme="light"] #about .cv-card.cv-skills-card>a.cv-link-btn,
+:root[data-theme="light"] #about .cv-card.cv-skills-card>a.cv-link-btn:link,
+:root[data-theme="light"] #about .cv-card.cv-skills-card>a.cv-link-btn:visited,
+:root[data-theme="light"] #about .cv-card.cv-skills-card>a.cv-link-btn:hover,
+:root[data-theme="light"] #about .cv-card.cv-skills-card>a.cv-link-btn:focus,
+:root[data-theme="light"] #about .cv-card.cv-skills-card>a.cv-link-btn:active {
   color: #fffaf0 !important;
   background: #10284b !important;
   border: 1px solid #b8892f !important;
 }
 
-:root:not([data-theme="light"]) #about .cv-card.cv-skills-card > a.cv-link-btn,
-:root:not([data-theme="light"]) #about .cv-card.cv-skills-card > a.cv-link-btn:link,
-:root:not([data-theme="light"]) #about .cv-card.cv-skills-card > a.cv-link-btn:visited,
-:root:not([data-theme="light"]) #about .cv-card.cv-skills-card > a.cv-link-btn:hover,
-:root:not([data-theme="light"]) #about .cv-card.cv-skills-card > a.cv-link-btn:focus,
-:root:not([data-theme="light"]) #about .cv-card.cv-skills-card > a.cv-link-btn:active {
+:root:not([data-theme="light"]) #about .cv-card.cv-skills-card>a.cv-link-btn,
+:root:not([data-theme="light"]) #about .cv-card.cv-skills-card>a.cv-link-btn:link,
+:root:not([data-theme="light"]) #about .cv-card.cv-skills-card>a.cv-link-btn:visited,
+:root:not([data-theme="light"]) #about .cv-card.cv-skills-card>a.cv-link-btn:hover,
+:root:not([data-theme="light"]) #about .cv-card.cv-skills-card>a.cv-link-btn:focus,
+:root:not([data-theme="light"]) #about .cv-card.cv-skills-card>a.cv-link-btn:active {
   color: #fffaf0 !important;
   background: #10284b !important;
   border: 1px solid #b8892f !important;
@@ -17401,12 +17404,12 @@ body {
   border-color: #b8892f !important;
 }
 
-:root[data-theme="light"] #about .cv-card.cv-skills-card > a.cv-link-btn,
-:root[data-theme="light"] #about .cv-card.cv-skills-card > a.cv-link-btn:link,
-:root[data-theme="light"] #about .cv-card.cv-skills-card > a.cv-link-btn:visited,
-:root[data-theme="light"] #about .cv-card.cv-skills-card > a.cv-link-btn:hover,
-:root[data-theme="light"] #about .cv-card.cv-skills-card > a.cv-link-btn:focus,
-:root[data-theme="light"] #about .cv-card.cv-skills-card > a.cv-link-btn:active {
+:root[data-theme="light"] #about .cv-card.cv-skills-card>a.cv-link-btn,
+:root[data-theme="light"] #about .cv-card.cv-skills-card>a.cv-link-btn:link,
+:root[data-theme="light"] #about .cv-card.cv-skills-card>a.cv-link-btn:visited,
+:root[data-theme="light"] #about .cv-card.cv-skills-card>a.cv-link-btn:hover,
+:root[data-theme="light"] #about .cv-card.cv-skills-card>a.cv-link-btn:focus,
+:root[data-theme="light"] #about .cv-card.cv-skills-card>a.cv-link-btn:active {
   color: #172d4e !important;
   background: linear-gradient(145deg, #fffaf0, #e9d7ad) !important;
   border-color: #c49a42 !important;
@@ -17433,10 +17436,10 @@ body {
   box-shadow: none !important;
 }
 
-:root:root #about .cv-card .cv-switch > .cv-switch-btn[aria-selected="false"],
-:root:root #about .cv-card .cv-switch > .cv-switch-btn[aria-selected="false"]:hover,
-:root:root #about .cv-card .cv-switch > .cv-switch-btn[aria-selected="false"]:focus,
-:root:root #about .cv-card .cv-switch > .cv-switch-btn[aria-selected="false"]:active {
+:root:root #about .cv-card .cv-switch>.cv-switch-btn[aria-selected="false"],
+:root:root #about .cv-card .cv-switch>.cv-switch-btn[aria-selected="false"]:hover,
+:root:root #about .cv-card .cv-switch>.cv-switch-btn[aria-selected="false"]:focus,
+:root:root #about .cv-card .cv-switch>.cv-switch-btn[aria-selected="false"]:active {
   color: inherit !important;
   background: none !important;
   background-color: transparent !important;
@@ -17446,8 +17449,8 @@ body {
   transform: none !important;
 }
 
-:root:root #about .cv-card .cv-switch > .cv-switch-btn[aria-selected="false"]::before,
-:root:root #about .cv-card .cv-switch > .cv-switch-btn[aria-selected="false"]::after {
+:root:root #about .cv-card .cv-switch>.cv-switch-btn[aria-selected="false"]::before,
+:root:root #about .cv-card .cv-switch>.cv-switch-btn[aria-selected="false"]::after {
   display: none !important;
   content: none !important;
 }
@@ -17464,17 +17467,17 @@ body {
   border-radius: 8px;
 }
 
-:root[data-theme="light"] #about .cv-card .cv-switch > .cv-switch-btn[aria-selected="false"],
-:root[data-theme="light"] #about .cv-card .cv-switch > .cv-switch-btn[aria-selected="false"]:hover {
+:root[data-theme="light"] #about .cv-card .cv-switch>.cv-switch-btn[aria-selected="false"],
+:root[data-theme="light"] #about .cv-card .cv-switch>.cv-switch-btn[aria-selected="false"]:hover {
   color: #17345e !important;
 }
 
-:root:not([data-theme="light"]) #about .cv-card .cv-switch > .cv-switch-btn[aria-selected="false"],
-:root:not([data-theme="light"]) #about .cv-card .cv-switch > .cv-switch-btn[aria-selected="false"]:hover {
+:root:not([data-theme="light"]) #about .cv-card .cv-switch>.cv-switch-btn[aria-selected="false"],
+:root:not([data-theme="light"]) #about .cv-card .cv-switch>.cv-switch-btn[aria-selected="false"]:hover {
   color: #f5edd8 !important;
 }
 
-#about .cv-card .cv-switch > .cv-switch-btn[aria-selected="true"] {
+#about .cv-card .cv-switch>.cv-switch-btn[aria-selected="true"] {
   color: #172d4e !important;
 }
 
@@ -17649,7 +17652,7 @@ body {
   box-shadow: inset 0 0 0 1px rgba(23, 52, 94, .3);
 }
 
-:root[data-theme="light"] #achievements .ach-scroll-meter > span {
+:root[data-theme="light"] #achievements .ach-scroll-meter>span {
   background: linear-gradient(90deg, #10284b, #315784, #17345e);
   box-shadow: 0 0 8px rgba(23, 52, 94, .32);
 }
@@ -17659,7 +17662,7 @@ body {
   box-shadow: inset 0 0 0 1px rgba(217, 184, 102, .2);
 }
 
-:root:not([data-theme="light"]) #achievements .ach-scroll-meter > span {
+:root:not([data-theme="light"]) #achievements .ach-scroll-meter>span {
   background: linear-gradient(90deg, #a9791d, #fff0b5, #d9b866);
   box-shadow: 0 0 8px rgba(240, 214, 142, .7);
 }
@@ -17740,7 +17743,7 @@ body {
   pointer-events: none;
 }
 
-.contact-form-wrapper > * {
+.contact-form-wrapper>* {
   position: relative;
   z-index: 1;
 }
@@ -17762,16 +17765,15 @@ body {
     linear-gradient(248deg, transparent 7%, rgba(255, 231, 171, .055) 16%, transparent 28%);
 }
 
-.contact-footer > .gold-dust-layer {
+.contact-footer>.gold-dust-layer {
   z-index: 1;
 }
 
 .contact-footer .gold-dust-mote {
   opacity: .82;
-  filter: drop-shadow(0 0 7px rgba(255, 222, 128, .95));
 }
 
-.contact-footer > .container {
+.contact-footer>.container {
   position: relative;
   z-index: 2;
 }
@@ -17786,7 +17788,6 @@ body {
 
 :root[data-theme="light"] .contact-footer .gold-dust-mote {
   opacity: .72;
-  filter: drop-shadow(0 0 7px rgba(169, 121, 29, .72));
 }
 
 :root[data-theme="light"] .contact-footer::before {
@@ -17800,8 +17801,7 @@ body {
 :root[data-theme="light"] .contact-footer .gold-dust-mote {
   opacity: .96;
   background: radial-gradient(circle, #fff9df 0%, #d6ad50 36%, rgba(23, 52, 94, .42) 66%, transparent 78%);
-  box-shadow: 0 0 7px rgba(169, 121, 29, .9), 0 0 14px rgba(23, 52, 94, .48);
-  filter: drop-shadow(0 0 8px rgba(169, 121, 29, .78));
+  box-shadow: 0 0 6px rgba(169, 121, 29, .65);
 }
 
 :root[data-theme="light"] .contact-footer::before {
@@ -17815,8 +17815,7 @@ body {
 :root[data-theme="light"] .contact-footer .gold-dust-mote {
   opacity: .98;
   background: radial-gradient(circle, #eaf1fa 0%, #54749e 38%, rgba(23, 52, 94, .78) 68%, transparent 80%);
-  box-shadow: 0 0 7px rgba(23, 52, 94, .9), 0 0 15px rgba(23, 52, 94, .56);
-  filter: drop-shadow(0 0 8px rgba(23, 52, 94, .86));
+  box-shadow: 0 0 6px rgba(23, 52, 94, .65);
 }
 
 :root[data-theme="light"] .contact-footer::before {
@@ -17830,8 +17829,7 @@ body {
 :root[data-theme="light"] .contact-footer .gold-dust-mote {
   opacity: 1;
   background: radial-gradient(circle, #f4f7fc 0%, #315784 38%, rgba(16, 40, 75, .92) 68%, transparent 82%);
-  box-shadow: 0 0 9px rgba(16, 40, 75, 1), 0 0 20px rgba(23, 52, 94, .85), 0 0 30px rgba(23, 52, 94, .6);
-  filter: drop-shadow(0 0 10px rgba(23, 52, 94, .98));
+  box-shadow: 0 0 6px rgba(16, 40, 75, .75);
 }
 
 :root[data-theme="light"] .contact-footer {
@@ -17844,56 +17842,56 @@ body {
 }
 
 /* Scroll-reactive camera motion starts after the intro is dismissed; no fade-in. */
-.portfolio-main > .scroll-reactive .section-title-wrapper {
+.portfolio-main>.scroll-reactive .section-title-wrapper {
   translate: 0 var(--scene-title-offset, 0px);
   will-change: translate;
 }
 
-.portfolio-main > .scroll-reactive#home .hero-backdrop-title-wrap {
+.portfolio-main>.scroll-reactive#home .hero-backdrop-title-wrap {
   translate: 0 var(--scene-title-reverse-offset, 0px);
   scale: var(--scene-scale, 1);
   transform-origin: center;
   will-change: translate, scale;
 }
 
-.portfolio-main > .scroll-reactive#home .portrait-frame-wrapper {
+.portfolio-main>.scroll-reactive#home .portrait-frame-wrapper {
   translate: 0 var(--scene-offset, 0px);
   scale: var(--scene-scale, 1);
   transform-origin: center;
   will-change: translate, scale;
 }
 
-.portfolio-main > .scroll-reactive#about .cv-grid,
-.portfolio-main > .scroll-reactive#projects .gal-stage,
-.portfolio-main > .scroll-reactive#skills .techstack-inner-container,
-.portfolio-main > .scroll-reactive#achievements .ach-panel,
-.portfolio-main > .scroll-reactive#contact .contact-form-wrapper {
+.portfolio-main>.scroll-reactive#about .cv-grid,
+.portfolio-main>.scroll-reactive#projects .gal-stage,
+.portfolio-main>.scroll-reactive#skills .techstack-inner-container,
+.portfolio-main>.scroll-reactive#achievements .ach-panel,
+.portfolio-main>.scroll-reactive#contact .contact-form-wrapper {
   translate: 0 var(--scene-offset, 0px);
   scale: var(--scene-scale, 1);
   transform-origin: center top;
   will-change: translate, scale;
 }
 
-.portfolio-main > .scroll-reactive#projects .gal-stage .gal-slide.is-active .gal-img-main {
+.portfolio-main>.scroll-reactive#projects .gal-stage .gal-slide.is-active .gal-img-main {
   translate: 0 var(--scene-project-active-lift, 0px);
   rotate: var(--scene-project-tilt, 0deg);
   will-change: translate, rotate;
 }
 
-.portfolio-main > .scroll-reactive#projects .gal-stage .gal-slide:not(.is-active) .gal-img-main {
+.portfolio-main>.scroll-reactive#projects .gal-stage .gal-slide:not(.is-active) .gal-img-main {
   translate: 0 var(--scene-project-side-lift, 0px);
   will-change: translate;
 }
 
-.portfolio-main > .scroll-reactive#projects .gal-caption-row,
-.portfolio-main > .scroll-reactive#contact .contact-links,
-.portfolio-main > .scroll-reactive#contact .copyright {
+.portfolio-main>.scroll-reactive#projects .gal-caption-row,
+.portfolio-main>.scroll-reactive#contact .contact-links,
+.portfolio-main>.scroll-reactive#contact .copyright {
   translate: 0 var(--scene-title-offset, 0px);
   will-change: translate;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portfolio-main > .scroll-reactive :is(.section-title-wrapper, .hero-backdrop-title-wrap, .portrait-frame-wrapper, .cv-grid, .gal-stage, .gal-slide .gal-img-main, .gal-caption-row, .techstack-inner-container, .ach-panel, .contact-form-wrapper, .contact-links, .copyright) {
+  .portfolio-main>.scroll-reactive :is(.section-title-wrapper, .hero-backdrop-title-wrap, .portrait-frame-wrapper, .cv-grid, .gal-stage, .gal-slide .gal-img-main, .gal-caption-row, .techstack-inner-container, .ach-panel, .contact-form-wrapper, .contact-links, .copyright) {
     translate: none !important;
     scale: 1 !important;
     rotate: none !important;
@@ -17976,6 +17974,7 @@ body {
     font-size: clamp(1.8rem, 8vw, 2.6rem);
   }
 }
+
 /* Theme-aware scalloped trim at the top of Get to Know Me. */
 #about .about-scallop-edge {
   position: absolute;
@@ -17995,6 +17994,7 @@ body {
     radial-gradient(circle at 18px -1px, transparent 14px, #a9791d 14.5px, #17345e 16px, transparent 17px) 0 0 / 36px 22px repeat-x,
     linear-gradient(#17345e, #315784) top / 100% 2px no-repeat;
 }
+
 /* Solid version of the scalloped About trim: opaque navy fill, gold edging. */
 #about .about-scallop-edge {
   height: 24px;
@@ -18016,6 +18016,7 @@ body {
   background-color: #17345e;
   filter: drop-shadow(0 3px 3px rgba(23, 52, 94, .25));
 }
+
 /* Full-width opaque theatre valance with a gold scalloped lower edge. */
 #about .about-scallop-edge {
   position: absolute;
@@ -18037,6 +18038,7 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='30' viewBox='0 0 36 30'%3E%3Cpath d='M0 0H36V5Q18 29 0 5Z' fill='%2317345e'/%3E%3Cpath d='M0 1H36' fill='none' stroke='%23c99f43' stroke-width='1.5'/%3E%3Cpath d='M0 5Q18 29 36 5' fill='none' stroke='%23c99f43' stroke-width='1.5'/%3E%3C/svg%3E");
   filter: drop-shadow(0 3px 3px rgba(23, 52, 94, .24));
 }
+
 /* Keep the intro badge and code readable over the navy terminal in light mode. */
 :root[data-theme="light"] .intro-badge {
   color: #f5df9e;
@@ -18052,6 +18054,7 @@ body {
 :root[data-theme="light"] .intro-terminal.wide-terminal .terminal-body .typing-cursor {
   color: #f2d487;
 }
+
 .contact-form-error {
   grid-column: 1 / -1;
   margin: 0;
@@ -18062,6 +18065,7 @@ body {
 :root:not([data-theme="light"]) .contact-form-error {
   color: #ffb4a9;
 }
+
 /* The contact form surface is ivory in both themes; keep its status text navy. */
 .contact-success p {
   max-width: 580px;
@@ -18070,10 +18074,12 @@ body {
   line-height: 1.65;
   text-shadow: none;
 }
+
 .contact-footer .contact-success p {
   color: #17345e !important;
   text-shadow: none !important;
 }
+
 /* Hero footer valance: walnut panel above a navy-and-gold scalloped edge. */
 .hero-bottom-ornament {
   position: absolute;
@@ -18125,6 +18131,7 @@ body {
       linear-gradient(180deg, #342116, #1d120d 86%, #0c1f3d) 0 0 / 100% 17px no-repeat;
   }
 }
+
 /* Contact keeps only the gold scallop curve; let the section background show through. */
 .contact-footer::after {
   height: 24px;
@@ -18143,6 +18150,7 @@ body {
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='22' viewBox='0 0 32 22'%3E%3Cpath d='M0 1Q16 22 32 1' fill='none' stroke='%23d9b55d' stroke-width='1.5'/%3E%3C/svg%3E") 0 0 / 32px 22px repeat-x;
   }
 }
+
 /* Shared top divider treatment for About and Contact: filled scallops, open background below. */
 #about.about-cv::before,
 .contact-footer::after {
@@ -18154,6 +18162,7 @@ body {
   background-repeat: repeat-x !important;
   filter: drop-shadow(0 3px 3px rgba(4, 14, 30, .24));
 }
+
 /* Contact valance: solid navy band with the gold scallop edge from the reference. */
 .contact-footer::after {
   height: 32px !important;
@@ -18164,6 +18173,7 @@ body {
   background-repeat: repeat-x !important;
   filter: drop-shadow(0 3px 3px rgba(4, 14, 30, .24));
 }
+
 /* Reuse the Skills mansion-valance curve on About and Contact. */
 #about.about-cv::before,
 .contact-footer::after {
@@ -18175,6 +18185,7 @@ body {
   transition: none !important;
   filter: drop-shadow(0 4px 6px rgba(12, 31, 61, .35));
 }
+
 .cs-project-nav {
   display: flex;
   justify-content: center;
@@ -18217,6 +18228,7 @@ body {
     font-size: .68rem;
   }
 }
+
 /* Home hero: sweeping navy wave with layered gold trim, matching the reference. */
 #home .hero-bottom-ornament {
   position: absolute;
@@ -18239,6 +18251,7 @@ body {
     height: clamp(72px, 18vw, 112px);
   }
 }
+
 /* Compact spacing for the Get in Touch section. */
 #contact.contact-footer {
   padding: 42px clamp(16px, 3vw, 34px) 18px;
@@ -18309,5 +18322,1198 @@ body {
 
   #contact.contact-footer .contact-form-row {
     gap: 10px;
+  }
+}
+
+/* Keep the skill profile plaque readable on narrow screens. */
+#skills .skill-screen-slot {
+  width: min(100%, 560px);
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#skills .skill-screen-display {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+#skills .skill-screen-content {
+  grid-template-columns: clamp(42px, 12vw, 54px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(9px, 3vw, 14px);
+}
+
+#skills .skill-screen-content>div:last-child {
+  min-width: 0;
+}
+
+#skills .skill-screen-content .monitor-tech-name,
+#skills .skill-screen-content .monitor-tech-desc {
+  overflow-wrap: anywhere;
+}
+
+#skills .skill-screen-icon {
+  width: clamp(42px, 12vw, 54px);
+  height: clamp(42px, 12vw, 54px);
+}
+
+#skills .skill-screen-footer {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 420px) {
+  #skills .skill-screen-display {
+    padding: 9px clamp(10px, 4vw, 16px);
+  }
+
+  #skills .skill-screen-content {
+    padding-block: 12px;
+  }
+
+  #skills .skill-screen-content .monitor-tech-name {
+    font-size: clamp(.92rem, 4.2vw, 1.05rem);
+  }
+
+  #skills .skill-screen-content .monitor-tech-desc {
+    font-size: clamp(.88rem, 3.8vw, .98rem);
+    line-height: 1.3;
+  }
+
+  #skills .skill-screen-topline,
+  #skills .skill-screen-footer {
+    letter-spacing: .12em;
+  }
+
+  #skills .skill-screen-navigation {
+    gap: 8px;
+  }
+}
+
+/* Scale the visible hero sparkles with the viewport on phones. */
+@media (max-width: 700px) {
+  .hero-sparkles {
+    inset: 0;
+  }
+
+  .spark-1,
+  .spark-2,
+  .spark-5,
+  .spark-8 {
+    width: clamp(14px, 5vw, 24px);
+  }
+}
+
+/* Full-screen flower indicator while the browser finishes loading the portfolio. */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 5vh, 36px);
+  padding: 24px;
+  box-sizing: border-box;
+  background: #f7f1e4;
+  color: #17345e;
+  font: 600 clamp(.68rem, 3.4vw, .82rem) var(--font-display, Georgia, serif);
+  letter-spacing: clamp(.08em, 1.4vw, .16em);
+  text-transform: uppercase;
+}
+
+.loading-flower {
+  display: block;
+  flex: none;
+  width: clamp(52px, 17vw, 76px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  animation: loading-flower-bounce 1.35s ease-in-out infinite;
+}
+
+.loading-screen>span {
+  max-width: 100%;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.loading-flower-petals {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: loading-flower-open-close 1.35s cubic-bezier(.34, 1.56, .64, 1) infinite;
+}
+
+.loading-flower-petals ellipse {
+  fill: #d9b255;
+  stroke: #9c7426;
+  stroke-width: 1.5;
+}
+
+.loading-flower-center {
+  fill: #17345e;
+  stroke: #f0d27a;
+  stroke-width: 3;
+}
+
+@keyframes loading-flower-bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  42% {
+    transform: translateY(-7px);
+  }
+
+  62% {
+    transform: translateY(0);
+  }
+
+  78% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes loading-flower-open-close {
+
+  0%,
+  100% {
+    transform: scale(.78);
+  }
+
+  52% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .loading-flower,
+  .loading-flower-petals {
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+
+  .spark-1,
+  .spark-2,
+  .spark-3,
+  .spark-4,
+  .spark-5,
+  .spark-6,
+  .spark-7,
+  .spark-8 {
+    width: clamp(13px, 4.6vw, 25px);
+  }
+}
+
+@media (max-width: 420px) {
+
+  .spark-1,
+  .spark-2,
+  .spark-3,
+  .spark-4,
+  .spark-5,
+  .spark-6,
+  .spark-7,
+  .spark-8 {
+    width: clamp(11px, 4.5vw, 19px);
+  }
+}
+
+.gold-dust-layer:not(.is-active) .gold-dust-mote,
+.gold-butterflies:not(.is-active) .gold-butterfly,
+.gold-butterflies:not(.is-active) .gold-butterfly svg {
+  animation-play-state: paused;
+}
+
+#achievements .ach-card.motion-paused .ach-card-float {
+  animation-play-state: paused;
+}
+
+#achievements:not(.motion-active),
+#achievements:not(.motion-active) *,
+#achievements:not(.motion-active)::before,
+#achievements:not(.motion-active)::after,
+#achievements:not(.motion-active) *::before,
+#achievements:not(.motion-active) *::after {
+  animation-play-state: paused;
+}
+
+.gold-dust-layer,
+.gold-butterflies {
+  contain: layout style;
+}
+
+/* Smooth bidirectional section transitions when scrolling up and down */
+@media (prefers-reduced-motion: no-preference) {
+
+  .portfolio-main>#about :is(.section-title-wrapper, .cv-grid),
+  .portfolio-main>#projects :is(.psp-header-container, .gal-stage, .gal-caption-row),
+  .portfolio-main>#skills .techstack-inner-container,
+  .portfolio-main>#achievements .ach-stage,
+  .portfolio-main>#contact>.container {
+    transition: opacity .36s cubic-bezier(.22, 1, .36, 1), transform .42s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .portfolio-main>#about:not(.is-in-view) :is(.section-title-wrapper, .cv-grid),
+  .portfolio-main>#projects:not(.is-in-view) :is(.psp-header-container, .gal-stage, .gal-caption-row),
+  .portfolio-main>#skills:not(.is-in-view) .techstack-inner-container,
+  .portfolio-main>#achievements:not(.is-in-view) .ach-stage,
+  .portfolio-main>#contact:not(.is-in-view)>.container {
+    opacity: .84;
+    transform: translate3d(0, 14px, 0) scale(.985);
+  }
+}
+
+@media (pointer: coarse) {
+  #achievements .ach-glow {
+    filter: none;
+  }
+}
+
+/* Keep About readable when it is active; the background remains visible outside its paper cards. */
+#about.is-in-view .cv-grid {
+  opacity: 1;
+  transform: none;
+}
+
+#about .cv-card {
+  opacity: 1;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Let the About and Projects containers ease in and out without scroll-frame JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+
+  .portfolio-main>#about :is(.section-title-wrapper, .cv-grid),
+  .portfolio-main>#projects :is(.psp-header-container, .gal-stage, .gal-caption-row) {
+    transition: opacity .42s cubic-bezier(.22, 1, .36, 1), transform .5s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .portfolio-main>#about:not(.is-in-view) :is(.section-title-wrapper, .cv-grid),
+  .portfolio-main>#projects:not(.is-in-view) :is(.psp-header-container, .gal-stage, .gal-caption-row) {
+    opacity: .84;
+    transform: translate3d(0, 14px, 0) scale(.985);
+  }
+}
+
+/* One authoritative curtain state: cover fully before scrolling, then finish the reveal. */
+.nav-curtain-panel {
+  clip-path: none !important;
+  transform: translateX(-100%) !important;
+  transition: transform .62s cubic-bezier(.22, .75, .25, 1) !important;
+}
+
+.nav-curtain-panel.right {
+  transform: translateX(100%) !important;
+}
+
+.nav-curtain-transition.is-covering .nav-curtain-panel {
+  transform: translateX(0) !important;
+}
+
+.nav-curtain-transition.is-opening .nav-curtain-panel {
+  transform: translateX(-100%) !important;
+  transition-duration: .72s !important;
+  transition-timing-function: cubic-bezier(.45, 0, .2, 1) !important;
+}
+
+.nav-curtain-transition.is-opening .nav-curtain-panel.right {
+  transform: translateX(100%) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-curtain-panel {
+    transition: none !important;
+  }
+}
+
+/* Staggered text and ornamental reveals for About and Projects. The existing
+   IntersectionObserver toggles is-in-view in both directions, so this stays
+   event-driven instead of doing work on every scroll frame. */
+@media (prefers-reduced-motion: no-preference) {
+
+  .portfolio-main>#about :is(.section-subtitle, .section-header, .cv-hello, .cv-bio, .cv-link-btn, .cv-card-title, .cv-school, .cv-location, .cv-bullets li, .cv-contact-list li),
+  .portfolio-main>#projects :is(.section-header, .gal-nameplate-num, .gal-nameplate-title, .gal-plain-instruction, .gal-dots-wrap) {
+    transition: opacity .32s ease, transform .4s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .portfolio-main>#about:not(.is-in-view) :is(.section-subtitle, .section-header, .cv-hello, .cv-bio, .cv-link-btn, .cv-card-title, .cv-school, .cv-location, .cv-bullets li, .cv-contact-list li),
+  .portfolio-main>#projects:not(.is-in-view) :is(.section-header, .gal-nameplate-num, .gal-nameplate-title, .gal-plain-instruction, .gal-dots-wrap) {
+    opacity: .72;
+    transform: translate3d(0, 8px, 0);
+  }
+
+  .portfolio-main>#about .cv-card-title,
+  .portfolio-main>#projects .section-header {
+    transition-delay: 35ms;
+  }
+
+  .portfolio-main>#about .cv-bio,
+  .portfolio-main>#about .cv-school,
+  .portfolio-main>#about .cv-location,
+  .portfolio-main>#about .cv-bullets li,
+  .portfolio-main>#about .cv-contact-list li,
+  .portfolio-main>#projects .gal-nameplate-title {
+    transition-delay: 65ms;
+  }
+
+  .portfolio-main>#about .cv-reveal {
+    transition: opacity .34s ease, transform .42s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .portfolio-main>#about:not(.is-in-view) .cv-reveal {
+    opacity: .74;
+    transform: translate3d(0, 9px, 0);
+  }
+
+  .portfolio-main>#about.is-in-view .cv-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .portfolio-main>#about :is(.section-corner, .section-corners),
+  .portfolio-main>#projects :is(.gal-lamp, .gal-crown) {
+    transition: opacity .38s ease;
+  }
+
+  .portfolio-main>#about:not(.is-in-view) :is(.section-corner, .section-corners),
+  .portfolio-main>#projects:not(.is-in-view) :is(.gal-lamp, .gal-crown) {
+    opacity: .68;
+  }
+
+  .portfolio-main>#projects :is(.gal-lamp, .gal-crown) {
+    transition: opacity .38s ease, transform .48s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .portfolio-main>#projects:not(.is-in-view) :is(.gal-lamp, .gal-crown) {
+    transform: translate3d(0, 7px, 0) scale(.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .portfolio-main>#about :is(.section-subtitle, .section-header, .cv-hello, .cv-bio, .cv-link-btn, .cv-card-title, .cv-school, .cv-location, .cv-bullets li, .cv-contact-list li, .cv-reveal, .section-corner, .section-corners),
+  .portfolio-main>#projects :is(.section-header, .gal-nameplate-num, .gal-nameplate-title, .gal-plain-instruction, .gal-dots-wrap, .gal-lamp, .gal-crown) {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Mobile & touch-device GPU/memory protection: eliminate heavy blurs, chained drop-shadows, and excessive compositor layers. */
+@media (max-width: 768px),
+(pointer: coarse) {
+  .loading-screen {
+    height: 100dvh;
+  }
+
+  .intro-container.landscape-layout {
+    max-height: 92dvh;
+  }
+
+  .top-floating-pill-nav .pill-nav-container,
+  .mobile-bottom-dock .dock-container,
+  .hero-card-glass,
+  .modal-overlay,
+  .ach-overlay,
+  .cs-overlay {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .floating-art-item,
+  .gal-slide,
+  .ach-card-par,
+  .ach-card-float,
+  .ach-card-frame {
+    will-change: auto !important;
+  }
+
+  .floating-art-img,
+  .editorial-hero .framed-portrait-full,
+  .gal-slide .gal-img-main,
+  .gal-slide.is-active .gal-img-main,
+  .gal-img-bare,
+  .gold-butterfly,
+  .gold-dust-mote,
+  .section-corner,
+  #achievements .ach-painting-frame,
+  #achievements .ach-card-icon,
+  #home .hero-bottom-ornament,
+  .editorial-hero::before {
+    filter: none !important;
+  }
+
+  .gal-slide {
+    filter: none !important;
+  }
+
+  .gal-beam {
+    mix-blend-mode: normal;
+  }
+
+  .hero-name-backdrop {
+    filter: none;
+  }
+
+  .hero-name-backdrop::before {
+    text-shadow: 1px 1px 0 #0b1c3d, 3px 3px 0 #0b1c3d, 0 8px 14px rgba(10, 26, 56, .35) !important;
+  }
+
+  .gold-dust-mote,
+  .contact-footer .gold-dust-mote {
+    box-shadow: none !important;
+  }
+
+  #achievements .ach-fl {
+    isolation: auto;
+  }
+
+  #achievements .ach-fl::before {
+    display: none;
+  }
+
+  #achievements .ach-card-par,
+  #achievements .ach-card-float,
+  #achievements .ach-card-frame,
+  #achievements .ach-fl-img {
+    backface-visibility: visible;
+  }
+
+  #contact.contact-footer {
+    padding-bottom: 92px;
+  }
+}
+
+/* Clear scroll motion for About and Projects. Keep opacity at 1 so text remains
+   crisp; the section observer supplies the in/out state as the reader passes. */
+@media (prefers-reduced-motion: no-preference) {
+
+  .portfolio-main>#about :is(.section-title-wrapper, .cv-grid),
+  .portfolio-main>#projects :is(.psp-header-container, .gal-stage, .gal-caption-row) {
+    transition: translate .62s cubic-bezier(.2, .8, .2, 1), scale .62s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .portfolio-main>#about:not(.is-in-view) :is(.section-title-wrapper, .cv-grid),
+  .portfolio-main>#projects:not(.is-in-view) :is(.psp-header-container, .gal-stage, .gal-caption-row) {
+    translate: 0 34px;
+    scale: .97;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .portfolio-main>#about :is(.cv-hello, .cv-bio, .cv-link-btn, .cv-card, .cv-reveal),
+  .portfolio-main>#projects :is(.section-header, .gal-nameplate, .gal-plain-instruction, .gal-dots-wrap) {
+    transition: translate .52s cubic-bezier(.2, .8, .2, 1), rotate .52s cubic-bezier(.2, .8, .2, 1), scale .52s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .portfolio-main>#about:not(.is-in-view) :is(.cv-hello, .cv-bio, .cv-link-btn, .cv-card, .cv-reveal),
+  .portfolio-main>#projects:not(.is-in-view) :is(.section-header, .gal-nameplate, .gal-plain-instruction, .gal-dots-wrap) {
+    translate: 0 25px;
+    scale: .97;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .portfolio-main>#about .cv-col-mid {
+    transition-delay: 70ms;
+  }
+
+  .portfolio-main>#about .cv-col-approach {
+    transition-delay: 130ms;
+  }
+
+  .portfolio-main>#about .cv-col-right {
+    transition-delay: 190ms;
+  }
+
+  .portfolio-main>#projects :is(.gal-lamp, .gal-crown, .section-corner) {
+    transition: translate .58s cubic-bezier(.2, .8, .2, 1), rotate .58s cubic-bezier(.2, .8, .2, 1), scale .58s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .portfolio-main>#projects:not(.is-in-view) :is(.gal-lamp, .gal-crown) {
+    translate: 0 22px;
+    rotate: -3deg;
+    scale: .92;
+  }
+
+  .portfolio-main>#about :is(.section-corner, .section-corners) {
+    transition: translate .58s cubic-bezier(.2, .8, .2, 1), scale .58s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .portfolio-main>#about:not(.is-in-view) :is(.section-corner, .section-corners) {
+    translate: 0 16px;
+    scale: .92;
+  }
+
+  .portfolio-main>#about.is-in-view .cv-reveal {
+    opacity: 1;
+  }
+
+  .portfolio-main>#about.is-in-view .section-title-wrapper {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .portfolio-main>#projects :is(.gal-lamp, .gal-crown),
+  .portfolio-main>#about :is(.section-corner, .section-corners) {
+    opacity: 1 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .portfolio-main>#about :is(.section-title-wrapper, .cv-grid, .cv-hello, .cv-bio, .cv-link-btn, .cv-card, .cv-reveal, .section-corner, .section-corners),
+  .portfolio-main>#projects :is(.psp-header-container, .gal-stage, .gal-caption-row, .section-header, .gal-nameplate, .gal-plain-instruction, .gal-dots-wrap, .gal-lamp, .gal-crown) {
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
+    transition: none !important;
+  }
+}
+
+/* Per-item in/out reveals: each card or project element responds to its own
+   viewport crossing, so tall sections do not stay animated as one large block. */
+@media (prefers-reduced-motion: no-preference) {
+
+  #about .scroll-reveal-target,
+  #projects .scroll-reveal-target {
+    opacity: 1 !important;
+    transition: translate .62s cubic-bezier(.2, .8, .2, 1), scale .62s cubic-bezier(.2, .8, .2, 1), rotate .62s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  #about .scroll-reveal-target:not(.is-scroll-revealed),
+  #projects .scroll-reveal-target:not(.is-scroll-revealed) {
+    translate: 0 38px;
+    scale: .96;
+  }
+
+  #about .cv-hello.scroll-reveal-target:not(.is-scroll-revealed) {
+    translate: -32px 0;
+  }
+
+  #about .cv-portrait-slot.scroll-reveal-target:not(.is-scroll-revealed) {
+    translate: 0 32px;
+    scale: .94;
+  }
+
+  #about .cv-bio.scroll-reveal-target:not(.is-scroll-revealed) {
+    translate: 24px 0;
+  }
+
+  #projects .psp-header-container.scroll-reveal-target:not(.is-scroll-revealed) {
+    translate: 0 -26px;
+  }
+
+  #projects .gal-stage.scroll-reveal-target:not(.is-scroll-revealed) {
+    translate: 0 48px;
+    scale: .95;
+  }
+
+  #projects .gal-caption-row.scroll-reveal-target:not(.is-scroll-revealed) {
+    translate: 0 24px;
+  }
+
+  #projects :is(.gal-lamp, .gal-crown).scroll-reveal-target:not(.is-scroll-revealed) {
+    translate: 0 -20px;
+    rotate: -5deg;
+    scale: .92;
+  }
+
+  #about .scroll-reveal-target.is-scroll-revealed,
+  #projects .scroll-reveal-target.is-scroll-revealed {
+    translate: 0 0;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #about .scroll-reveal-target,
+  #projects .scroll-reveal-target {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+    transition: none !important;
+  }
+}
+
+/* Desktop About cards use the Education + Contact stack as the shared height. */
+@media (min-width: 1101px) {
+
+  #about .cv-grid>.cv-col-approach,
+  #about .cv-grid>.cv-col-right {
+    justify-content: flex-start;
+    align-self: stretch;
+    height: auto;
+    min-height: 0;
+  }
+
+  #about .cv-col-approach>.cv-approach-card,
+  #about .cv-col-right>.cv-skills-card {
+    flex: 1 1 auto;
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+  }
+
+  #about .cv-col-approach>.cv-approach-card.scroll-reveal-target,
+  #about .cv-col-right>.cv-skills-card.scroll-reveal-target,
+  #about .cv-col-approach>.cv-approach-card.scroll-reveal-target:not(.is-scroll-revealed),
+  #about .cv-col-right>.cv-skills-card.scroll-reveal-target:not(.is-scroll-revealed) {
+    scale: 1;
+  }
+}
+
+/* One repeatable reveal system for all portfolio sections. Only observed
+   content blocks animate; opacity and translate avoid expensive filter work. */
+@media (prefers-reduced-motion: no-preference) {
+
+  #home .scroll-reveal-target,
+  #about .scroll-reveal-target,
+  #projects .scroll-reveal-target,
+  #skills .scroll-reveal-target,
+  #achievements .scroll-reveal-target,
+  #contact .scroll-reveal-target {
+    opacity: 1 !important;
+    translate: 0 0;
+    scale: 1 !important;
+    rotate: 0deg !important;
+    transition: opacity .46s ease, translate .54s cubic-bezier(.22, 1, .36, 1);
+    transition-delay: var(--scroll-reveal-delay, 0ms);
+  }
+
+  #home .scroll-reveal-target:not(.is-scroll-revealed),
+  #about .scroll-reveal-target:not(.is-scroll-revealed),
+  #projects .scroll-reveal-target:not(.is-scroll-revealed),
+  #skills .scroll-reveal-target:not(.is-scroll-revealed),
+  #achievements .scroll-reveal-target:not(.is-scroll-revealed),
+  #contact .scroll-reveal-target:not(.is-scroll-revealed) {
+    opacity: .82 !important;
+    translate: 0 22px;
+  }
+
+  #home .hero-backdrop-title-wrap.scroll-reveal-target:not(.is-scroll-revealed) {
+    translate: 0 -18px;
+  }
+
+  #about .cv-hello.scroll-reveal-target:not(.is-scroll-revealed) {
+    translate: -18px 0;
+  }
+
+  #about .cv-bio.scroll-reveal-target:not(.is-scroll-revealed) {
+    translate: 16px 0;
+  }
+
+  #projects .psp-header-container.scroll-reveal-target:not(.is-scroll-revealed) {
+    translate: 0 -18px;
+  }
+
+  #projects .gal-lamp.scroll-reveal-target:not(.is-scroll-revealed),
+  #projects .gal-crown.scroll-reveal-target:not(.is-scroll-revealed) {
+    translate: 0 -12px;
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+
+  #home .scroll-reveal-target,
+  #about .scroll-reveal-target,
+  #projects .scroll-reveal-target,
+  #skills .scroll-reveal-target,
+  #achievements .scroll-reveal-target,
+  #contact .scroll-reveal-target {
+    transition-duration: .36s, .42s;
+  }
+
+  #home .scroll-reveal-target:not(.is-scroll-revealed),
+  #about .scroll-reveal-target:not(.is-scroll-revealed),
+  #projects .scroll-reveal-target:not(.is-scroll-revealed),
+  #skills .scroll-reveal-target:not(.is-scroll-revealed),
+  #achievements .scroll-reveal-target:not(.is-scroll-revealed),
+  #contact .scroll-reveal-target:not(.is-scroll-revealed) {
+    translate: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #home .scroll-reveal-target,
+  #about .scroll-reveal-target,
+  #projects .scroll-reveal-target,
+  #skills .scroll-reveal-target,
+  #achievements .scroll-reveal-target,
+  #contact .scroll-reveal-target {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+  }
+}
+
+/* Center the About composition and let the section span full width so corners reach the outer edges. */
+#about.about-cv {
+  width: 100%;
+  max-width: none;
+}
+
+@media (min-width: 1101px) {
+
+  #about .section-title-wrapper,
+  #about .cv-grid {
+    width: min(1280px, calc(100% - 48px));
+    margin-inline: auto;
+  }
+
+  #about .cv-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: clamp(14px, 1.25vw, 22px);
+    justify-content: center;
+  }
+
+  #about.about-cv {
+    padding-top: 32px;
+  }
+
+  #about .section-title-wrapper {
+    padding-bottom: 24px;
+    margin-bottom: 21px;
+  }
+}
+
+/* Match the two tall About cards to the measured Education + Contact stack. */
+@media (min-width: 1101px) {
+
+  #about .cv-grid>.cv-col-approach,
+  #about .cv-grid>.cv-col-right {
+    align-self: start;
+    justify-content: flex-start;
+    height: var(--about-stack-height, auto);
+  }
+
+  #about .cv-col-approach>.cv-approach-card,
+  #about .cv-col-right>.cv-skills-card {
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+  }
+}
+
+/* Pin About's ornaments to the outer section corners, beneath its scalloped top trim. */
+#about .section-corners {
+  inset: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 100%;
+  transform: none;
+}
+
+#about .section-corner.tl {
+  top: 30px;
+  left: 16px;
+}
+
+#about .section-corner.tr {
+  top: 30px;
+  right: 16px;
+}
+
+#about .section-corner.bl {
+  bottom: 12px;
+  left: 16px;
+}
+
+#about .section-corner.br {
+  right: 16px;
+  bottom: 12px;
+}
+
+@media (max-width: 600px) {
+
+  #about .section-corner.tl,
+  #about .section-corner.tr {
+    top: 25px;
+    left: 9px;
+  }
+
+  #about .section-corner.tr {
+    left: auto;
+    right: 9px;
+  }
+
+  #about .section-corner.bl {
+    bottom: 9px;
+    left: 9px;
+  }
+
+  #about .section-corner.br {
+    bottom: 9px;
+    right: 9px;
+  }
+}
+
+/* About section alignment fix. */
+
+/* Corner ornaments stay in the real corners (older rules shrank them to 92%). */
+html body #about.about-cv .section-corners.section-corners {
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  translate: none !important;
+  scale: none !important;
+  transform: none !important;
+}
+
+html body #about.about-cv .section-corner.section-corner {
+  translate: none !important;
+  scale: none !important;
+}
+
+/* Every card: no card-level scrolling, so titles and corner marks stay in place. */
+html body #about.about-cv .cv-grid .cv-card.cv-card {
+  max-height: none !important;
+  overflow: hidden !important;
+  scrollbar-gutter: auto !important;
+}
+
+html body #about.about-cv .cv-approach-copy {
+  overflow: visible !important;
+}
+
+/* My Approach scrolls inside its card (gold scrollbar), like the reference. */
+@media (min-width: 1101px) {
+  html body #about.about-cv .cv-grid .cv-approach-card.cv-approach-card {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-gutter: stable !important;
+  }
+}
+
+/* Desktop: Education + Contact keep their natural height. My Approach and Skills are
+   sized to that stack (set by Gallery.jsx as --about-stack-height), so all bottoms line up. */
+@media (min-width: 1101px) {
+  html body #about.about-cv .cv-grid.cv-grid {
+    align-items: start !important;
+    height: auto !important;
+    overflow: visible !important;
+    translate: none !important;
+    scale: none !important;
+  }
+
+  html body #about.about-cv .cv-grid>.cv-col.cv-col {
+    display: flex !important;
+    flex-direction: column !important;
+    align-self: start !important;
+    justify-content: flex-start !important;
+    height: auto !important;
+  }
+
+  html body #about.about-cv .cv-grid>.cv-col-approach.cv-col-approach,
+  html body #about.about-cv .cv-grid>.cv-col-right.cv-col-right {
+    height: var(--about-stack-height, auto) !important;
+  }
+
+  html body #about.about-cv .cv-col-mid>.cv-edu-card,
+  html body #about.about-cv .cv-col-mid>.cv-contact.cv-contact {
+    flex: 0 0 auto !important;
+    height: auto !important;
+  }
+
+  html body #about.about-cv .cv-col-approach>.cv-card.cv-card,
+  html body #about.about-cv .cv-col-right>.cv-card.cv-card {
+    flex: 0 0 auto !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  /* Reference text size for My Approach (it scrolls instead of shrinking). */
+  html body #about.about-cv .cv-approach-card .cv-approach-copy.cv-approach-copy {
+    font-size: clamp(.88rem, .95vw, 1rem) !important;
+    line-height: 1.58 !important;
+  }
+
+  html body #about.about-cv .cv-col-left>.cv-hello {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+}
+
+/* Keep the Education/Achievements and Skills buttons off the card's bottom edge. */
+@media (min-width: 1101px) {
+
+  html body #about.about-cv .cv-grid .cv-edu-card.cv-card,
+  html body #about.about-cv .cv-grid .cv-skills-card.cv-card {
+    box-sizing: border-box !important;
+    padding-bottom: 24px !important;
+  }
+
+  html body #about.about-cv .cv-edu-card .cv-achievements-link.cv-achievements-link {
+    margin-top: 14px !important;
+    margin-bottom: 8px !important;
+  }
+
+  html body #about.about-cv .cv-skills-card .cv-link-btn.cv-link-btn {
+    margin-top: auto !important;
+    margin-bottom: 4px !important;
+  }
+}
+
+/* ---- About: tablet and phone ---- */
+@media (max-width: 1100px) {
+  html body #about.about-cv .cv-grid.cv-grid {
+    align-items: start !important;
+    row-gap: 14px !important;
+  }
+
+  /* Cards size to their own content, nothing is clipped. */
+  html body #about.about-cv .cv-grid .cv-card.cv-card {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    padding-bottom: 16px !important;
+  }
+
+  /* Two-column rows: Contact matches the Education card beside it. */
+  html body #about.about-cv .cv-grid .cv-contact.cv-contact {
+    align-self: stretch !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  html body #about.about-cv .cv-contact .cv-contact-list {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
+  }
+
+  html body #about.about-cv .cv-contact-list {
+    gap: 4px !important;
+  }
+
+  html body #about.about-cv .cv-grid .cv-edu-card.cv-card {
+    align-self: stretch !important;
+  }
+
+  /* Approach + Skills share a row, so they match each other's height. */
+  html body #about.about-cv .cv-grid .cv-approach-card.cv-card,
+  html body #about.about-cv .cv-grid .cv-skills-card.cv-card {
+    align-self: stretch !important;
+  }
+
+  html body #about.about-cv .cv-edu-card .cv-achievements-link.cv-achievements-link {
+    margin: 12px 0 2px !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+  }
+
+  html body #about.about-cv .cv-skills-card .cv-link-btn.cv-link-btn {
+    margin: 14px 0 2px !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+  }
+
+  html body #about.about-cv .cv-approach-card .cv-approach-copy.cv-approach-copy {
+    font-size: clamp(.8rem, 1.45vw, .92rem) !important;
+    line-height: 1.55 !important;
+  }
+}
+
+@media (max-width: 700px) {
+  html body #about.about-cv .cv-grid.cv-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  html body #about.about-cv .cv-grid .cv-card.cv-card {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    align-self: stretch !important;
+    padding: 14px 16px 16px !important;
+  }
+
+  html body #about.about-cv .cv-grid .cv-approach-card.cv-card,
+  html body #about.about-cv .cv-grid .cv-skills-card.cv-card {
+    align-self: stretch !important;
+  }
+
+  html body #about.about-cv .cv-approach-card .cv-approach-copy.cv-approach-copy {
+    font-size: .84rem !important;
+    line-height: 1.55 !important;
+  }
+
+  html body #about.about-cv .cv-contact .cv-contact-list {
+    flex: 0 0 auto !important;
+    justify-content: flex-start !important;
+  }
+
+  html body #about.about-cv .cv-contact-list li,
+  html body #about.about-cv .cv-areas li,
+  html body #about.about-cv .cv-bullets li {
+    font-size: .8rem !important;
+  }
+
+  html body #about.about-cv .cv-contact-link {
+    overflow-wrap: anywhere;
+  }
+
+  html body #about.about-cv .cv-edu-card .cv-achievements-link.cv-achievements-link,
+  html body #about.about-cv .cv-skills-card .cv-link-btn.cv-link-btn {
+    padding: 9px 14px !important;
+    font-size: .62rem !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* ---- About: centered bio + buttons that never sit on the card edge ---- */
+html body #about.about-cv .cv-col-left .cv-bio.cv-bio {
+  text-align: center !important;
+  margin-inline: auto !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow-wrap: break-word;
+}
+
+/* Skills: translate lifts the button visually, so it clears the card edge even if another
+   rule removes the card's bottom padding or margin; tags keep a gap above it. */
+html body #about.about-cv .cv-skills-card .cv-link-btn.cv-link-btn {
+  translate: 0 -10px !important;
+}
+
+html body #about.about-cv .cv-skills-card .cv-tags {
+  margin-bottom: 14px !important;
+}
+
+/* Education: extra room under the button (no translate, so it never touches the text above). */
+html body #about.about-cv .cv-edu-card .cv-achievements-link.cv-achievements-link {
+  margin-top: 18px !important;
+  margin-bottom: 14px !important;
+}
+
+/* ---- Smaller Home portrait and Featured Projects paintings on tablets and phones ---- */
+@media (max-width: 1024px) {
+  html body .editorial-hero {
+    --frame-h: clamp(300px, min(calc(100svh - var(--hero-nav) - var(--hero-ticker) - var(--hero-hint) - 28px), 62vw), 600px);
+  }
+
+  html body #projects .gal-stage {
+    --gap: clamp(160px, 42vw, 420px);
+    --ph: clamp(150px, min(calc(var(--sh) * .73 - var(--hh) - 76px), 38vw), 600px);
+  }
+}
+
+@media (max-width: 768px) {
+  html body .editorial-hero {
+    --frame-h: clamp(230px, 62vw, 470px);
+  }
+
+  html body .editorial-hero .floating-art-img {
+    width: clamp(58px, 17vw, 96px);
+  }
+}
+
+@media (max-width: 760px) {
+  html body #projects .gal-stage {
+    --gap: 56vw;
+    --ph: clamp(130px, min(calc(var(--sh) * .73 - var(--hh) - 76px), 44vw), 600px);
+  }
+
+  html body #projects .gal-slide .gal-img-main {
+    max-width: 66vw;
+  }
+}
+
+@media (max-width: 480px) {
+  html body .editorial-hero {
+    --frame-h: clamp(210px, 70vw, 340px);
+  }
+
+  html body #projects .gal-stage {
+    --gap: 54vw;
+    --ph: clamp(120px, min(calc(var(--sh) * .73 - var(--hh) - 76px), 42vw), 600px);
+  }
+
+  html body #projects .gal-slide .gal-img-main {
+    max-width: 62vw;
+  }
+}
+
+/* ===== Section come-in / come-out (classes set by scrollAnimations.js) ===== */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Switch off the older whole-block movement so it doesn't stack with this one. */
+  .portfolio-main>#about.about-cv :is(.cv-grid, .cv-col),
+  .portfolio-main>#projects .gal-stage:not(.sa-item) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .portfolio-main>#about.about-cv .cv-grid {
+    translate: none !important;
+    scale: none !important;
+  }
+
+  :root:not(#_):not(#__):not(#___) body [id] .sa-item.sa-item {
+    opacity: 0 !important;
+    translate: 0 40px !important;
+    scale: 1 !important;
+    rotate: none !important;
+    transition: opacity .7s ease, translate .8s cubic-bezier(.22, 1, .36, 1), transform .3s ease, box-shadow .3s ease !important;
+    transition-delay: 0s !important;
+  }
+
+  :root:not(#_):not(#__):not(#___) body [id] .sa-item.sa-item.sa-above {
+    translate: 0 -40px !important;
+  }
+
+  :root:not(#_):not(#__):not(#___) body [id] .sa-item.sa-item.sa-in,
+  :root:not(#_):not(#__):not(#___) body [id] .sa-item.sa-item:focus-within {
+    opacity: 1 !important;
+    translate: 0 0 !important;
+  }
+
+  /* Gentle stagger across the About columns on the way in. */
+  :root:not(#_):not(#__):not(#___) body [id] .cv-col-mid .sa-item.sa-item.sa-in {
+    transition-delay: 80ms !important;
+  }
+
+  :root:not(#_):not(#__):not(#___) body [id] .cv-col-approach .sa-item.sa-item.sa-in {
+    transition-delay: 160ms !important;
+  }
+
+  :root:not(#_):not(#__):not(#___) body [id] .cv-col-right .sa-item.sa-item.sa-in {
+    transition-delay: 240ms !important;
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  :root:not(#_):not(#__):not(#___) body [id] .sa-item.sa-item {
+    translate: 0 14px !important;
+    transition: opacity .35s ease, translate .4s ease-out !important;
+  }
+
+  :root:not(#_):not(#__):not(#___) body [id] .sa-item.sa-item.sa-above {
+    translate: 0 -14px !important;
+  }
+
+  :root:not(#_):not(#__):not(#___) body [id] .sa-item.sa-item.sa-in,
+  :root:not(#_):not(#__):not(#___) body [id] .sa-item.sa-item:focus-within {
+    translate: 0 0 !important;
+  }
+
+  :root:not(#_):not(#__):not(#___) body [id] .sa-item.sa-item.sa-in {
+    transition-delay: 0s !important;
   }
 }

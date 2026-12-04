@@ -1,8 +1,9 @@
 import React from "react";
-import artworkOne from "../img/1p.png";
-import artworkTwo from "../img/2p.png";
-import artworkFive from "../img/5p.png";
-import artworkSix from "../img/6p.png";
+import artworkOne from "../img/1p.webp";
+import artworkTwo from "../img/2p.webp";
+import artworkFive from "../img/5p.webp";
+import artworkSix from "../img/6p.webp";
+import { getResponsiveImageProps } from "../imageAssets";
 
 const floatingArtworks = [
   {
@@ -39,7 +40,10 @@ const FloatingPictures = () => (
           <img
             className="floating-art-img"
             src={artwork.image}
+            {...getResponsiveImageProps(artwork.image, "(max-width: 700px) 19vw, 120px")}
             alt={artwork.alt}
+            loading="eager"
+            decoding="async"
             draggable="false"
           />
         </div>

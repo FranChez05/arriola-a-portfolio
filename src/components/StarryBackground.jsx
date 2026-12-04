@@ -1,132 +1,179 @@
 import React, { useEffect, useRef } from "react";
 
-const StarryBackground = () => {
+const StarryBackground = ({ paused = false }) => {
   const canvasRef = useRef(null);
+  const pausedRef = useRef(paused);
+  const controlRef = useRef(null);
+  pausedRef.current = paused;
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    let animationFrameId;
+    const ctx = canvas?.getContext("2d", { alpha: true });
+    if (!canvas || !ctx) return undefined;
 
-    const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
+    const mobileMode = window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 768;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const starCount = mobileMode ? 26 : 80;
+    const frameInterval = mobileMode ? 50 : 33;
+    let stars = [];
+    let shootingStar = null;
+    let frameId = 0;
+    let frameTimeout = 0;
+    let scrollTimeout = 0;
+    let resizeTimeout = 0;
+    let scrolling = false;
 
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
-
-    // Keep the ambient star field light enough for mobile GPUs.
-    const numStars = window.matchMedia("(pointer: coarse)").matches ? 52 : 96;
-    const stars = Array.from({ length: numStars }, () => ({
+    const makeStars = () => Array.from({ length: starCount }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      radius: Math.random() * 1.6 + 0.4,
+      radius: Math.random() * 1.4 + 0.4,
       alpha: Math.random(),
       speed: Math.random() * 0.015 + 0.005,
       twinkleSpeed: Math.random() * 0.03 + 0.01,
       color: Math.random() > 0.3 ? "#ffffff" : Math.random() > 0.5 ? "#6cf2ff" : "#ffd700"
     }));
 
-    // Shooting stars state
-    let shootingStar = null;
-    const createShootingStar = () => {
-      if (Math.random() < 0.015 && !shootingStar) {
-        shootingStar = {
-          x: Math.random() * canvas.width * 0.8,
-          y: Math.random() * canvas.height * 0.4,
-          len: Math.random() * 80 + 40,
-          speed: Math.random() * 8 + 6,
-          alpha: 1
-        };
-      }
-    };
-
-    let lastFrameTime = 0;
-    const render = (time) => {
-      if (time - lastFrameTime >= 33) {
-        lastFrameTime = time;
+    const draw = (animate) => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Draw subtle background ambient glow
-      const radialGlow = ctx.createRadialGradient(
-        canvas.width * 0.5,
-        canvas.height * 0.3,
-        0,
-        canvas.width * 0.5,
-        canvas.height * 0.3,
-        canvas.width * 0.7
-      );
-      radialGlow.addColorStop(0, "rgba(122, 92, 255, 0.07)");
-      radialGlow.addColorStop(0.5, "rgba(108, 242, 255, 0.04)");
-      radialGlow.addColorStop(1, "rgba(3, 8, 18, 0)");
-      ctx.fillStyle = radialGlow;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Render stars
-      stars.forEach((star) => {
-        star.alpha += star.twinkleSpeed;
-        if (star.alpha > 1 || star.alpha < 0.2) {
-          star.twinkleSpeed = -star.twinkleSpeed;
+      for (let i = 0; i < stars.length; i++) {
+        const star = stars[i];
+        if (animate) {
+          star.alpha += star.twinkleSpeed;
+          if (star.alpha > 1 || star.alpha < 0.2) star.twinkleSpeed = -star.twinkleSpeed;
+          star.y -= star.speed;
+          if (star.y < 0) {
+            star.y = canvas.height;
+            star.x = Math.random() * canvas.width;
+          }
         }
 
-        // Slight vertical drift
-        star.y -= star.speed;
-        if (star.y < 0) {
-          star.y = canvas.height;
-          star.x = Math.random() * canvas.width;
-        }
-
-        ctx.save();
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
         ctx.globalAlpha = Math.abs(star.alpha);
         ctx.fillStyle = star.color;
-        ctx.shadowBlur = star.radius > 1.2 ? 3 : 0;
-        ctx.shadowColor = star.color;
         ctx.fill();
-        ctx.restore();
-      });
+      }
+      ctx.globalAlpha = 1;
 
-      // Render shooting star if active
-      createShootingStar();
-      if (shootingStar) {
-        ctx.save();
+      if (!mobileMode && animate && Math.random() < 0.004 && !shootingStar) {
+        shootingStar = {
+          x: Math.random() * canvas.width * 0.8,
+          y: Math.random() * canvas.height * 0.4,
+          len: Math.random() * 70 + 35,
+          speed: Math.random() * 7 + 5,
+          alpha: 1
+        };
+      }
+      if (!mobileMode && animate && shootingStar) {
         ctx.beginPath();
         ctx.moveTo(shootingStar.x, shootingStar.y);
         ctx.lineTo(shootingStar.x + shootingStar.len, shootingStar.y + shootingStar.len * 0.6);
-        const grad = ctx.createLinearGradient(
-          shootingStar.x,
-          shootingStar.y,
-          shootingStar.x + shootingStar.len,
-          shootingStar.y + shootingStar.len * 0.6
+        const trail = ctx.createLinearGradient(
+          shootingStar.x, shootingStar.y,
+          shootingStar.x + shootingStar.len, shootingStar.y + shootingStar.len * 0.6
         );
-        grad.addColorStop(0, "rgba(255, 215, 0, " + shootingStar.alpha + ")");
-        grad.addColorStop(1, "rgba(255, 255, 255, 0)");
-        ctx.strokeStyle = grad;
+        trail.addColorStop(0, `rgba(255, 215, 0, ${shootingStar.alpha})`);
+        trail.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.strokeStyle = trail;
         ctx.lineWidth = 2;
         ctx.stroke();
-        ctx.restore();
-
         shootingStar.x += shootingStar.speed;
         shootingStar.y += shootingStar.speed * 0.6;
-        shootingStar.alpha -= 0.02;
-
-        if (shootingStar.alpha <= 0) {
-          shootingStar = null;
-        }
+        shootingStar.alpha -= 0.025;
+        if (shootingStar.alpha <= 0) shootingStar = null;
       }
-      }
-      animationFrameId = requestAnimationFrame(render);
     };
-    animationFrameId = requestAnimationFrame(render);
+
+    const resize = (force = false) => {
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      // Ignore mobile browser URL-bar height shifts while scrolling.
+      if (!force && canvas.width === nextW && Math.abs(canvas.height - nextH) < 120) {
+        return;
+      }
+      canvas.width = nextW;
+      canvas.height = nextH;
+      stars = makeStars();
+      draw(false);
+    };
+
+    const stopAnimation = () => {
+      if (frameId) cancelAnimationFrame(frameId);
+      frameId = 0;
+      if (frameTimeout) window.clearTimeout(frameTimeout);
+      frameTimeout = 0;
+    };
+
+    const render = () => {
+      frameId = 0;
+      if (document.hidden || scrolling || pausedRef.current) {
+        return;
+      }
+      draw(true);
+      frameTimeout = window.setTimeout(() => {
+        frameTimeout = 0;
+        if (!document.hidden && !scrolling && !pausedRef.current && !frameId) {
+          frameId = requestAnimationFrame(render);
+        }
+      }, frameInterval);
+    };
+
+    const startAnimation = () => {
+      if (!reducedMotion && !document.hidden && !scrolling && !pausedRef.current && !frameId && !frameTimeout) {
+        frameId = requestAnimationFrame(render);
+      }
+    };
+
+    controlRef.current = { startAnimation, stopAnimation };
+
+    const onResize = () => {
+      window.clearTimeout(resizeTimeout);
+      resizeTimeout = window.setTimeout(() => resize(false), 160);
+    };
+
+    const onScroll = () => {
+      if (!mobileMode) return;
+      scrolling = true;
+      stopAnimation();
+      window.clearTimeout(scrollTimeout);
+      scrollTimeout = window.setTimeout(() => {
+        scrolling = false;
+        startAnimation();
+      }, 180);
+    };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        stopAnimation();
+      } else {
+        startAnimation();
+      }
+    };
+
+    resize(true);
+    window.addEventListener("resize", onResize, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    startAnimation();
 
     return () => {
-      window.removeEventListener("resize", resizeCanvas);
-      cancelAnimationFrame(animationFrameId);
+      controlRef.current = null;
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      stopAnimation();
+      window.clearTimeout(scrollTimeout);
+      window.clearTimeout(resizeTimeout);
     };
   }, []);
+
+  useEffect(() => {
+    const controls = controlRef.current;
+    if (!controls) return;
+    if (paused) controls.stopAnimation();
+    else controls.startAnimation();
+  }, [paused]);
 
   return <canvas ref={canvasRef} className="starry-canvas" aria-hidden="true" />;
 };
