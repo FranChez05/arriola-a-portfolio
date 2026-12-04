@@ -153,6 +153,7 @@ function App() {
       )}
       <div className="nav-curtain-transition" aria-hidden="true">
         <span className="nav-curtain-panel left" />
+        <span className="nav-curtain-panel right" />
               </div>
       <div className="cursor-glitter-layer" ref={cursorGlitterLayerRef} aria-hidden="true" />
       {/* Animated Starry Canvas Background */}
