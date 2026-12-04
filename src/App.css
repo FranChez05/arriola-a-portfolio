@@ -19748,3 +19748,11 @@ html body #about.about-cv .cv-edu-card .cv-achievements-link.cv-achievements-lin
   text-align: center;
   overflow-wrap: anywhere;
 }
+
+.contact-form-sending {
+  margin: 0 0 12px;
+  color: #17345e;
+  font-size: .92rem;
+  font-weight: 600;
+  text-align: right;
+}

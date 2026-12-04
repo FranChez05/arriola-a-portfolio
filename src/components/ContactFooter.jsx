@@ -69,7 +69,7 @@ const ContactFooter = () => {
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                 <polyline points="22 4 12 14.01 9 11.01" />
               </svg>
-              <p>Your message was accepted for delivery. If this is your first time using the form, confirm the setup email sent by FormSubmit.</p>
+              <p>Your message has been sent. Thank you for reaching out! I will get back to you soon.</p>
               <button
                 className="contact-form-btn"
                 onClick={() => setSubmitted(false)}
@@ -118,6 +118,7 @@ const ContactFooter = () => {
                 />
               </div>
               {formError && <p className="contact-form-error" role="alert">{formError}</p>}
+              {isSending && <p className="contact-form-sending" role="status" aria-live="polite">Sending your message… please wait.</p>}
               <button type="submit" className="contact-form-btn" disabled={isSending}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <line x1="22" y1="2" x2="11" y2="13" />
