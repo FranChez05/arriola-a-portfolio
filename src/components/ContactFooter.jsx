@@ -32,7 +32,9 @@ const ContactFooter = () => {
         message,
         _subject: `Portfolio message from ${name}`,
         _template: "table",
-        _url: `${window.location.origin}${window.location.pathname}`
+        _url: `${window.location.origin}${window.location.pathname}`,
+        _captcha: "false",
+        _honey: e.currentTarget.elements.namedItem("_honey")?.value || ""
       });
       const response = await fetch("https://formsubmit.co/ajax/arriolaanafranczesca@gmail.com", {
         method: "POST",
@@ -79,6 +81,7 @@ const ContactFooter = () => {
             </div>
           ) : (
             <form className="contact-form" onSubmit={handleSubmit} noValidate>
+              <input className="sr-only" type="text" name="_honey" tabIndex="-1" autoComplete="off" aria-hidden="true" />
               <div className="contact-form-row">
                 <div className="contact-form-group">
                   <label htmlFor="cf-name">Name</label>
