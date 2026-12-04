@@ -19560,3 +19560,9 @@ html body #about.about-cv .cv-edu-card .cv-achievements-link.cv-achievements-lin
     transition-duration: .36s !important;
   }
 }
+/* The Achievement navigation curtain keeps its style but uses a shorter, lighter transition. */
+.nav-curtain-transition.is-achievement-nav .nav-curtain-panel {
+  transition-duration: .26s !important;
+  background: linear-gradient(90deg, #07162c, #17375e 50%, #07162c) !important;
+  box-shadow: none !important;
+}

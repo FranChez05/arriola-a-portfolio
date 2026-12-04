@@ -71,14 +71,6 @@ const triggerNavCurtain = (event) => {
   if (!curtain || !target) return;
 
   event.preventDefault();
-  if (targetId === "achievements") {
-    window.clearTimeout(curtainTimer);
-    curtain.classList.remove("is-covering", "is-opening");
-    curtainBusy = false;
-    window.history.pushState(null, "", `#${targetId}`);
-    target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    return;
-  }
   if (curtainBusy) return;
 
   const navigate = () => {
@@ -97,10 +89,12 @@ const triggerNavCurtain = (event) => {
 
   curtainBusy = true;
   const touchLayout = window.matchMedia("(pointer: coarse), (max-width: 768px)").matches;
-  const coverDuration = touchLayout ? 300 : 620;
-  const openingDuration = touchLayout ? 360 : 720;
+  const isAchievements = targetId === "achievements";
+  const coverDuration = isAchievements ? 260 : touchLayout ? 300 : 620;
+  const openingDuration = isAchievements ? 280 : touchLayout ? 360 : 720;
   window.clearTimeout(curtainTimer);
-  curtain.classList.remove("is-covering", "is-opening");
+  curtain.classList.remove("is-covering", "is-opening", "is-achievement-nav");
+  if (isAchievements) curtain.classList.add("is-achievement-nav");
   void curtain.offsetWidth;
   curtain.classList.add("is-covering");
 
@@ -109,7 +103,7 @@ const triggerNavCurtain = (event) => {
     curtain.classList.remove("is-covering");
     curtain.classList.add("is-opening");
     curtainTimer = window.setTimeout(() => {
-      curtain.classList.remove("is-opening");
+      curtain.classList.remove("is-opening", "is-achievement-nav");
       curtainBusy = false;
       curtainTimer = undefined;
     }, openingDuration + 40);
