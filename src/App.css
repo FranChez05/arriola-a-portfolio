@@ -19620,32 +19620,3 @@ html body #about.about-cv .cv-edu-card .cv-achievements-link.cv-achievements-lin
     will-change: auto !important;
   }
 }
-/* Responsive scalloped valance: the curved curtain detail scales with the viewport. */
-.nav-curtain-transition::before {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  z-index: 5 !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: clamp(30px, 7vh, 66px) !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  background:
-    radial-gradient(ellipse at 50% 0%, #244879 0 17px, #b8923f 18px 20px, transparent 21px) 0 100% / clamp(38px, 7vw, 54px) 100% repeat-x,
-    linear-gradient(180deg, #0a1a33 0%, #173660 69%, #b8923f 70%, #b8923f 74%, transparent 76%);
-  filter: drop-shadow(0 5px 7px rgba(5, 12, 25, .35));
-  transition: opacity .2s ease !important;
-}
-
-.nav-curtain-transition.is-covering::before,
-.nav-curtain-transition.is-opening::before {
-  opacity: 1 !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-curtain-transition::before {
-    transition: none !important;
-  }
-}
