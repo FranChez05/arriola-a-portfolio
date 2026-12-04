@@ -26,10 +26,18 @@ const ContactFooter = () => {
     setFormError("");
     setIsSending(true);
     try {
+      const payload = new URLSearchParams({
+        name,
+        email,
+        message,
+        _subject: `Portfolio message from ${name}`,
+        _template: "table",
+        _url: `${window.location.origin}${window.location.pathname}`
+      });
       const response = await fetch("https://formsubmit.co/ajax/arriolaanafranczesca@gmail.com", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name, email, message, _subject: `Portfolio message from ${name}`, _template: "table", _url: `${window.location.origin}${window.location.pathname}` })
+        headers: { Accept: "application/json" },
+        body: payload
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || (result.success !== true && result.success !== "true")) {
