@@ -26,17 +26,19 @@ const ContactFooter = () => {
     setFormError("");
     setIsSending(true);
     try {
-      const response = await fetch("https://formsubmit.co/ajax/arriolaanafranczesca@gmail.com", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name, email, message, _subject: `Portfolio message from ${name}`, _template: "table" })
+        body: JSON.stringify({ name, email, message })
       });
-      const result = await response.json();
-      if (!response.ok || result.success === false) throw new Error("Submission failed");
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || (result.success !== true && result.success !== "true")) {
+        throw new Error(result.message || "The message could not be sent. Please try again or email me directly.");
+      }
       setSubmitted(true);
       setFormData({ name: "", email: "", message: "" });
     } catch (error) {
-      setFormError("Your message could not be sent right now. Please email arriolaanafranczesca@gmail.com directly.");
+      setFormError(`${error.message || "The message could not be sent."} You can also email arriolaanafranczesca@gmail.com directly.`);
     } finally {
       setIsSending(false);
     }
@@ -59,7 +61,7 @@ const ContactFooter = () => {
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                 <polyline points="22 4 12 14.01 9 11.01" />
               </svg>
-              <p>Your message has been sent. I will get back to you soon.</p>
+              <p>Your message was accepted for delivery. If this is your first time using the form, confirm the setup email sent by FormSubmit.</p>
               <button
                 className="contact-form-btn"
                 onClick={() => setSubmitted(false)}

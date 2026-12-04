@@ -19549,3 +19549,14 @@ html body #about.about-cv .cv-edu-card .cv-achievements-link.cv-achievements-lin
     box-shadow: 0 8px 20px rgba(0, 0, 0, .34) !important;
   }
 }
+/* Short, low-cost navigation curtain on touch devices. */
+@media (pointer: coarse), (max-width: 768px) {
+  .nav-curtain-panel {
+    transition-duration: .3s !important;
+    background: linear-gradient(90deg, #07162c, #17375e 50%, #07162c) !important;
+  }
+
+  .nav-curtain-transition.is-opening .nav-curtain-panel {
+    transition-duration: .36s !important;
+  }
+}

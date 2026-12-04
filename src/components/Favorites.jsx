@@ -118,7 +118,7 @@ const buildFlowers = (compact) => {
   const between = (a, b) => a + rand() * (b - a);
   const sign = () => (rand() < 0.5 ? -1 : 1);
   const COLS = compact ? 4 : 5;
-  const ROWS = compact ? 5 : 8;
+  const ROWS = compact ? 5 : 6;
   const skipRate = compact ? 0.28 : 0.22;
   const list = [];
   let n = 0;
@@ -168,9 +168,6 @@ const buildHairs = (compact) => {
     o: between(0.1, 0.32)
   }));
 };
-
-/* per-card parallax strength: + moves slower than the page, - faster */
-const CARD_DEPTH = [0.07, -0.05, 0.06, -0.07, 0.08, -0.04, 0.05, -0.06, 0.07, -0.05];
 
 /* ------------------------------------------------------------------
    Component
@@ -271,102 +268,7 @@ const Favorites = () => {
     return () => io.disconnect();
   }, []);
 
-  /* Scroll-linked parallax for flowers, butterflies, and the floating cards. */
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return undefined;
-    if (window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse), (max-width: 768px)").matches) return undefined;
-
-    const cards = cardRefs.current;
-    const touchDevice = window.matchMedia("(pointer: coarse)").matches;
-    const visibleCards = new Set();
-    const cardIndexes = new Map(cards.map((card, index) => [card, index]));
-    let raf = 0;
-    let p = 0;
-    let sectionNear = false;
-
-    const read = () => {
-      const vh = window.innerHeight;
-      const r = el.getBoundingClientRect();
-      p = Math.max(-vh, Math.min(r.height, -r.top));
-      return vh;
-    };
-
-    const apply = (vh) => {
-      if (touchDevice) return;
-      el.style.setProperty("--p", p.toFixed(1));
-      const positions = Array.from(visibleCards, (c) => {
-        const i = cardIndexes.get(c);
-        const par = c && c.firstElementChild;
-        if (!par) return null;
-        const cr = c.getBoundingClientRect();
-        const d = (vh / 2 - (cr.top + cr.height / 2)) * CARD_DEPTH[i % CARD_DEPTH.length];
-        return { par, d };
-      }).filter(Boolean);
-      positions.forEach(({ par, d }) => {
-        par.style.setProperty("--py", `${Math.max(-60, Math.min(60, d)).toFixed(1)}px`);
-      });
-    };
-
-    const frame = () => {
-      raf = 0;
-      const vh = read();
-      apply(vh);
-    };
-
-    const kick = () => {
-      if (!touchDevice && sectionNear && !raf) raf = requestAnimationFrame(frame);
-    };
-
-    let sectionObserver;
-    let cardObserver;
-    if ("IntersectionObserver" in window) {
-      sectionObserver = new IntersectionObserver(([entry]) => {
-        sectionNear = entry.isIntersecting;
-        if (sectionNear) kick();
-        else if (raf) {
-          cancelAnimationFrame(raf);
-          raf = 0;
-        }
-      }, { rootMargin: "100px 0px" });
-      cardObserver = new IntersectionObserver((entries) => {
-        entries.forEach(({ target, isIntersecting }) => {
-          if (isIntersecting) visibleCards.add(target);
-          else visibleCards.delete(target);
-          target.classList.toggle("motion-paused", !isIntersecting);
-        });
-        if (!touchDevice) kick();
-      }, { rootMargin: "140px 0px" });
-      sectionObserver.observe(el);
-      cards.forEach((card) => {
-        if (!card) return;
-        card.classList.add("motion-paused");
-        cardObserver.observe(card);
-      });
-    } else {
-      sectionNear = true;
-      cards.forEach((card) => {
-        if (!card) return;
-        visibleCards.add(card);
-        card.classList.remove("motion-paused");
-      });
-      apply(read());
-    }
-
-    if (!touchDevice) {
-      window.addEventListener("scroll", kick, { passive: true });
-      window.addEventListener("resize", kick, { passive: true });
-    }
-    return () => {
-      if (!touchDevice) {
-        window.removeEventListener("scroll", kick);
-        window.removeEventListener("resize", kick);
-      }
-      sectionObserver?.disconnect();
-      cardObserver?.disconnect();
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
+  /* Keep achievement art stationary while scrolling to avoid per-frame layout work. */
 
   const open = (item, e) => {
     lastFocus.current = e.currentTarget;
