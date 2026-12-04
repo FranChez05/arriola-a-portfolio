@@ -19560,9 +19560,63 @@ html body #about.about-cv .cv-edu-card .cv-achievements-link.cv-achievements-lin
     transition-duration: .36s !important;
   }
 }
-/* The Achievement navigation curtain keeps its style but uses a shorter, lighter transition. */
-.nav-curtain-transition.is-achievement-nav .nav-curtain-panel {
-  transition-duration: .26s !important;
-  background: linear-gradient(90deg, #07162c, #17375e 50%, #07162c) !important;
-  box-shadow: none !important;
+/* One curtain layout and cadence on phones, tablets, and desktops. */
+.nav-curtain-transition {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  z-index: 99999 !important;
+}
+
+.nav-curtain-panel {
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 50.2% !important;
+  box-sizing: border-box !important;
+  clip-path: none !important;
+  transition-property: transform !important;
+  transition-duration: .4s !important;
+  transition-timing-function: cubic-bezier(.22, .75, .25, 1) !important;
+  will-change: transform;
+}
+
+.nav-curtain-panel.left {
+  left: 0 !important;
+  right: auto !important;
+  transform: translate3d(-100%, 0, 0) !important;
+}
+
+.nav-curtain-panel.right {
+  right: 0 !important;
+  left: auto !important;
+  transform: translate3d(100%, 0, 0) !important;
+}
+
+.nav-curtain-transition.is-covering .nav-curtain-panel.left {
+  transform: translate3d(0, 0, 0) !important;
+}
+
+.nav-curtain-transition.is-covering .nav-curtain-panel.right {
+  transform: translate3d(0, 0, 0) !important;
+}
+
+.nav-curtain-transition.is-opening .nav-curtain-panel.left {
+  transform: translate3d(-100%, 0, 0) !important;
+  transition-duration: .44s !important;
+}
+
+.nav-curtain-transition.is-opening .nav-curtain-panel.right {
+  transform: translate3d(100%, 0, 0) !important;
+  transition-duration: .44s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-curtain-panel {
+    transition: none !important;
+    will-change: auto !important;
+  }
 }
