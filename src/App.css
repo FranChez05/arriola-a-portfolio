@@ -19728,3 +19728,23 @@ html body #about.about-cv .cv-edu-card .cv-achievements-link.cv-achievements-lin
     height: 1em;
   }
 }
+
+/* Center the active project title inside its nameplate, including wrapped titles. */
+.gal-section .gal-nameplate {
+  position: relative;
+  box-sizing: border-box;
+  justify-content: center;
+  width: min(100%, 680px);
+}
+
+.gal-section .gal-nameplate-num {
+  position: absolute;
+  left: clamp(8px, 2vw, 18px);
+}
+
+.gal-section .gal-nameplate-title {
+  display: block;
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
