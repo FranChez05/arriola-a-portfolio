@@ -19517,3 +19517,35 @@ html body #about.about-cv .cv-edu-card .cv-achievements-link.cv-achievements-lin
     transition-delay: 0s !important;
   }
 }
+/* Achievements performance profile for touch screens and reduced-motion preferences. */
+@media (max-width: 768px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  #achievements .ach-fl,
+  #achievements .ach-fl-img,
+  #achievements .ach-dot,
+  #achievements .ach-dot-core,
+  #achievements .gold-butterfly,
+  #achievements .gold-butterfly svg,
+  #achievements .ach-card-float {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
+    will-change: auto !important;
+  }
+
+  #achievements .ach-fl::before {
+    display: none !important;
+  }
+
+  #achievements .ach-glow,
+  #achievements .ach-card-frame,
+  #achievements .ach-card-icon {
+    filter: none !important;
+  }
+
+  #achievements .ach-card-frame {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .34) !important;
+  }
+}

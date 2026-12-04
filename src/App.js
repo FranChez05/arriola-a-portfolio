@@ -86,7 +86,7 @@ function App() {
         "#about .section-title-wrapper", "#about .cv-hello", "#about .cv-portrait-slot", "#about .cv-bio", "#about .cv-resume-download", "#about .cv-card",
         "#projects .psp-header-container", "#projects .gal-stage", "#projects .gal-caption-row", "#projects .gal-lamp", "#projects .gal-crown",
         "#skills .techstack-inner-container > .section-title-wrapper", "#skills .tech-category-pills", "#skills .workstation-stage",
-        "#achievements .ach-panel-wrap", "#achievements .ach-card",
+        "#achievements .ach-panel-wrap",
         "#contact .section-title-wrapper", "#contact .contact-form-wrapper", "#contact .contact-divider", "#contact .contact-links", "#contact .copyright"
       ].join(", ")
     ));

@@ -275,7 +275,7 @@ const Favorites = () => {
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return undefined;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse), (max-width: 768px)").matches) return undefined;
 
     const cards = cardRefs.current;
     const touchDevice = window.matchMedia("(pointer: coarse)").matches;
