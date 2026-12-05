@@ -25,7 +25,7 @@ const Hero = ({ onSelectItem }) => {
         details: [
           { label: "School", value: "De La Salle Lipa" },
           { label: "Program", value: "Bachelor of Science in Information Technology" },
-          { label: "Availability", value: "Open for hybrid or onsite internship opportunities; hybrid preference: 3 days onsite and 2 days remote." }
+          { label: "Availability", value: "Open for hybrid or fully onsite internship opportunities; hybrid preference: 3 days onsite and 2 days remote." }
         ]
       });
     }
