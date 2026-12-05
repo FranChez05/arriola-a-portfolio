@@ -14,7 +14,7 @@ import initSectionAnimations from "./scrollAnimations";
 const ABOUT = {
   name: "CHESCA",
   role: "IT Student",
-  bio: "Fourth-year BS Information Technology student eager to gain hands-on experience and develop technical skills across different areas of IT. Interested in exploring new technologies and applying academic knowledge to real-world projects while continuously learning and improving.",
+  bio: "Fourth-year BS Information Technology student eager to gain hands-on industry experience and develop technical skills across different areas of IT. Interested in exploring new technologies and applying academic knowledge to real-world projects while continuously learning and improving.",
   contact: [
     { type: "phone", label: "09927400293", href: "tel:09927400293" },
     { type: "mail", label: "arriolaanafranczesca@gmail.com", href: "https://mail.google.com/mail/?view=cm&fs=1&to=arriolaanafranczesca%40gmail.com", external: true },

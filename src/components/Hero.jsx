@@ -21,7 +21,7 @@ const Hero = ({ onSelectItem }) => {
         image: idImg,
         type: "hero-profile",
         aspect: "1b1",
-        description: "Fourth-year BS Information Technology student eager to gain hands-on experience and develop technical skills across different areas of IT. Interested in exploring new technologies and applying academic knowledge to real-world projects while continuously learning and improving.",
+        description: "Fourth-year BS Information Technology student eager to gain hands-on industry experience and develop technical skills across different areas of IT. Interested in exploring new technologies and applying academic knowledge to real-world projects while continuously learning and improving.",
         details: [
           { label: "School", value: "De La Salle Lipa" },
           { label: "Program", value: "Bachelor of Science in Information Technology" },

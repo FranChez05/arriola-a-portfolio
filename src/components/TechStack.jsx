@@ -579,7 +579,8 @@ export const techSkillsData = [
     svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 2.8 19h18.4L12 3Z" /><path d="M12 9v4m0 3h.01" /></svg>,
     label: "Edge Cases",
     desc: "Boundary testing, input validation, negative testing, and error handling."
-  }  ,{
+  },
+  {
     id: "technical-documentation",
     name: "Technical Documentation",
     category: "Testing & Documentation",
@@ -589,7 +590,7 @@ export const techSkillsData = [
     textColor: "#ffffff",
     svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6" /></svg>,
     label: "Documentation",
-    desc: "Writing clear technical documentation, setup instructions, and project notes."
+    desc: "Writing clear technical documentation, including setup instructions, user guides, system diagrams, and project notes."
   }
 ];
 
