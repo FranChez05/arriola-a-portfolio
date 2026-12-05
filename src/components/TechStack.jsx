@@ -101,7 +101,7 @@ export const techSkillsData = [
   {
     id: "html",
     key: "H",
-    name: "HTML5",
+    name: "HTML",
     category: "Programming Languages",
     level: 95,
     bg: "#e34f26",
@@ -118,7 +118,7 @@ export const techSkillsData = [
   {
     id: "css",
     key: "K",
-    name: "CSS3",
+    name: "CSS",
     category: "Programming Languages",
     level: 92,
     bg: "#1572b6",
@@ -131,6 +131,20 @@ export const techSkillsData = [
     ),
     label: "CSS",
     desc: "Web styling, responsive layouts, Flexbox, Grid, and animations."
+  },
+
+  {
+    id: "php",
+    key: "D",
+    name: "PHP",
+    category: "Programming Languages",
+    level: 75,
+    bg: "#777bb4",
+    darkBg: "#4f5280",
+    textColor: "#ffffff",
+    svg: <svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="11" ry="6.5" /><text x="12" y="14" textAnchor="middle" fontSize="6" fill="white">PHP</text></svg>,
+    label: "PHP",
+    desc: "Basic server-side scripting, form handling, and dynamic web page development."
   },
 
   // Frameworks & Libraries
@@ -261,6 +275,73 @@ export const techSkillsData = [
     ),
     label: "Mongo",
     desc: "NoSQL database management, document-based storage, collections, and CRUD operations."
+  },
+
+  // Systems & Networking
+  {
+    id: "hardware-software-troubleshooting",
+    key: "6",
+    name: "Hardware & Software Troubleshooting",
+    category: "Systems & Networking",
+    level: 75,
+    bg: "#537b83",
+    darkBg: "#31535a",
+    textColor: "#ffffff",
+    svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M8 3v3m8-3v3M5 8h14v11H5zM9 12h6m-6 3h4" /></svg>,
+    label: "Troubleshooting",
+    desc: "Basic troubleshooting of common hardware, software, and device issues."
+  },
+  {
+    id: "os-software-installation",
+    key: "7",
+    name: "OS & Software Installation",
+    category: "Systems & Networking",
+    level: 75,
+    bg: "#315b88",
+    darkBg: "#1c3858",
+    textColor: "#ffffff",
+    svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="13" rx="1"/><path d="M8 21h8m-4-4v4m-2-9 2 2 4-4" /></svg>,
+    label: "OS & Software",
+    desc: "Basic operating system setup, software installation, and configuration."
+  },
+  {
+    id: "basic-networking",
+    key: "8",
+    name: "Basic Networking",
+    category: "Systems & Networking",
+    level: 70,
+    bg: "#4a7898",
+    darkBg: "#294a63",
+    textColor: "#ffffff",
+    svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M6.5 17.5l4-4m7 4-4-4" /></svg>,
+    label: "Networking",
+    desc: "Basic network setup and connectivity troubleshooting."
+  },
+  {
+    id: "peripheral-setup",
+    key: "9",
+    name: "Peripheral Setup",
+    category: "Systems & Networking",
+    level: 75,
+    bg: "#8b6f47",
+    darkBg: "#604b30",
+    textColor: "#ffffff",
+    svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="3" width="14" height="10" rx="1"/><path d="M8 21h8m-4-8v8M8 7h8" /></svg>,
+    label: "Peripherals",
+    desc: "Basic connection and setup of printers, displays, and other peripherals."
+  },
+  {
+    id: "user-account-management",
+    key: "0",
+    name: "User Account Management",
+    category: "Systems & Networking",
+    level: 70,
+    bg: "#61718d",
+    darkBg: "#34435e",
+    textColor: "#ffffff",
+    svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0m-2-11 1.5 1.5L21 8" /></svg>,
+    label: "User Accounts",
+    desc: "Basic user account setup, password resets, and access management."
   },
 
   // Development & Deployment Tools
@@ -433,12 +514,12 @@ export const techSkillsData = [
     desc: "Basic robotic process automation, workflow design, task automation, and process management."
   },
 
-  // Testing & QA
+  // Testing & Documentation
   {
     id: "manual-testing",
     key: "1",
     name: "Manual Testing",
-    category: "Testing & QA",
+    category: "Testing & Documentation",
     level: 86,
     bg: "#a9791d",
     darkBg: "#74500e",
@@ -451,7 +532,7 @@ export const techSkillsData = [
     id: "test-cases",
     key: "2",
     name: "Test Case Writing",
-    category: "Testing & QA",
+    category: "Testing & Documentation",
     level: 82,
     bg: "#315b88",
     darkBg: "#1c3858",
@@ -464,7 +545,7 @@ export const techSkillsData = [
     id: "api-testing",
     key: "3",
     name: "API Testing (Postman)",
-    category: "Testing & QA",
+    category: "Testing & Documentation",
     level: 80,
     bg: "#ef6c3b",
     darkBg: "#a43d1a",
@@ -477,7 +558,7 @@ export const techSkillsData = [
     id: "uat",
     key: "4",
     name: "User Acceptance Testing",
-    category: "Testing & QA",
+    category: "Testing & Documentation",
     level: 80,
     bg: "#4a7898",
     darkBg: "#294a63",
@@ -490,7 +571,7 @@ export const techSkillsData = [
     id: "edge-cases",
     key: "5",
     name: "Edge Case Validation",
-    category: "Testing & QA",
+    category: "Testing & Documentation",
     level: 80,
     bg: "#9b6d27",
     darkBg: "#694618",
@@ -498,6 +579,17 @@ export const techSkillsData = [
     svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 2.8 19h18.4L12 3Z" /><path d="M12 9v4m0 3h.01" /></svg>,
     label: "Edge Cases",
     desc: "Boundary testing, input validation, negative testing, and error handling."
+  }  ,{
+    id: "technical-documentation",
+    name: "Technical Documentation",
+    category: "Testing & Documentation",
+    level: 78,
+    bg: "#9b6d27",
+    darkBg: "#694618",
+    textColor: "#ffffff",
+    svg: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6" /></svg>,
+    label: "Documentation",
+    desc: "Writing clear technical documentation, setup instructions, and project notes."
   }
 ];
 
@@ -528,7 +620,8 @@ const categoryList = [
   "Databases",
   "Development & Deployment Tools",
   "Design, Analytics & Automation",
-  "Testing & QA"
+  "Systems & Networking",
+  "Testing & Documentation"
 ];
 
 const keycapInitialsById = {
