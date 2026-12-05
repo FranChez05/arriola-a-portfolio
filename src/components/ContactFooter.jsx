@@ -16,7 +16,7 @@ const ContactFooter = () => {
     const name = formData.name.trim();
     const email = formData.email.trim();
     const message = formData.message.trim();
-    const honeyValue = e.currentTarget.elements.namedItem("botcheck")?.value || "";
+    const honeyValue = e.currentTarget.elements.namedItem("botcheck")?.checked ? "true" : "";
 
     if (!name || !email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setFormError("Enter your name, a valid email address, and a message.");
@@ -40,7 +40,7 @@ const ContactFooter = () => {
         payload.append("email", email);
         payload.append("message", message);
         payload.append("subject", `Portfolio message from ${name}`);
-        payload.append("botcheck", honeyValue);
+        if (honeyValue) payload.append("botcheck", honeyValue);
         response = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { Accept: "application/json" },
@@ -69,15 +69,18 @@ const ContactFooter = () => {
 
       const result = await response.json().catch(() => ({}));
       if (!response.ok || (result.success !== true && result.success !== "true")) {
-        throw new Error(result.message || "Send failed.");
+        throw new Error(result.body?.message || result.message || `Email service error (${response.status}).`);
       }
     };
 
     sendMessage()
-      .catch(() => {
+      .catch((error) => {
         setSubmitted(false);
         setFormData(savedData);
-        setFormError("The message could not be sent. You can also email arriolaanafranczesca@gmail.com directly.");
+        const reason = error.name === "AbortError"
+          ? "The email service timed out. Please try again."
+          : error.message || "The email service rejected the message.";
+        setFormError(`${reason} You can also email arriolaanafranczesca@gmail.com directly.`);
       })
       .finally(() => clearTimeout(timeout));
   };
@@ -109,7 +112,7 @@ const ContactFooter = () => {
             </div>
           ) : (
             <form className="contact-form" onSubmit={handleSubmit} noValidate>
-              <input className="sr-only" type="text" name="botcheck" tabIndex="-1" autoComplete="off" aria-hidden="true" />
+              <input type="checkbox" name="botcheck" tabIndex="-1" aria-hidden="true" style={{ display: "none" }} />
               <div className="contact-form-row">
                 <div className="contact-form-group">
                   <label htmlFor="cf-name">Name</label>
