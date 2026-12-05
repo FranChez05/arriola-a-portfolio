@@ -36,10 +36,10 @@ const ABOUT = {
   achievementsHref: "#achievements",
   areas: [
     { icon: "web", label: "Web Development" },
-    { icon: "front", label: "Front-End Development" },
-    { icon: "design", label: "UI/UX & Web Design" },
+    { icon: "design", label: "UI/UX Design" },
     { icon: "qa", label: "Quality Assurance (QA)" },
     { icon: "it", label: "IT Support" },
+    { icon: "system", label: "Systems Analysis" },
     { icon: "project", label: "Project Management" }
   ],
   approach: "Throughout my school projects, I’ve learned that developing a system is not just about making the code work. It’s also about understanding the problem, figuring out what users need, and finding ways to make the system easier to use. I’ve had experiences working with different technologies, building web applications, designing interfaces, and testing features to make sure they work as expected. There were times when I encountered errors or features that didn’t work as planned, but those experiences taught me to be patient, explore different solutions, and learn from my mistakes. I enjoy the process of building something from scratch, learning along the way, and seeing how an idea turns into a working product. I know I still have a lot to learn, and I’m always open to new experiences that will help me grow both personally and professionally.",
@@ -54,6 +54,7 @@ const AreaIcon = ({ type }) => {
   if (type === "front") return (<svg {...c}><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14" /></svg>);
   if (type === "design") return (<svg {...c}><path d="M4 20l1-4L16 5a2.1 2.1 0 0 1 3 3L8 19l-4 1zM14 7l3 3" /></svg>);
   if (type === "qa") return (<svg {...c}><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>);
+  if (type === "system") return (<svg {...c}><rect x="9" y="3" width="6" height="5" rx="1" /><rect x="2" y="16" width="7" height="5" rx="1" /><rect x="15" y="16" width="7" height="5" rx="1" /><path d="M12 8v4M5.5 16v-4h13v4" /></svg>);
   if (type === "project") return (<svg {...c}><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4.5V3h6v1.5M8.5 10h7m-7 4h7m-7 4h4" /></svg>);
   return (<svg {...c}><path d="M4 14v-2a8 8 0 0 1 16 0v2" /><rect x="3" y="14" width="4" height="6" rx="1.5" /><rect x="17" y="14" width="4" height="6" rx="1.5" /><path d="M19 20a4 4 0 0 1-4 2h-2" /></svg>);
 };
