@@ -119,7 +119,7 @@ const projectsData = [
     type: "Web-Based Scholarship Matching and Application Management System",
     description:
       "A centralized scholarship platform for students in Lipa City to discover eligible opportunities, submit requirements, and track applications, with tools that help administrators review and organize applications.",
-    tags: ["React.js", "Vite", "Tailwind CSS", "Python", "Flask", "FastAPI", "Supabase PostgreSQL", "Supabase Storage", "Google Cloud Vision API", "Render", "Surge.sh"],
+    tags: ["React.js", "Vite", "Tailwind CSS", "Python", "Flask", "FastAPI", "PostgreSQL", "Supabase Storage", "Google Cloud Vision API", "Render", "Surge.sh"],
     liveUrl: "#",
     githubUrl: "#",
     gallery: [is1, is2, is3, is4, is5, is6, is7, is8, is9, is10, is11, is12, is13, is14, is15, is16, is17, is18, is19],
